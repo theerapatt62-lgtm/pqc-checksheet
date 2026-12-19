@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PQC Patrol Inspection Check Sheet (A & B Line)</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --primary: #1f3a5f;
+      --primary-hover: #162a45;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ng: #b91c1c;
+      --ng-bg: #fee2e2;
+      --na: #475569;
+      --na-bg: #e2e8f0;
+      --accent: #0f766e;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .header-row {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    header .subtitle {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .badge-doc {
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 14px auto 96px;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(31,58,95,0.15);
+    }
+
+    .dummy-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .dummy-row {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+
+    .dummy-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .dummy-fields {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .dummy-photo-box {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .photo-preview {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .photo-preview.has-img {
+      display: block;
+    }
+
+    .btn-mini {
+      background: #fff;
+      color: var(--ng);
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 680px) {
+      .dummy-fields {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 6px 0 0 0;
+    }
+
+    .check-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fcfdfe;
+    }
+
+    .check-item.is-new {
+      border-left: 4px solid var(--accent);
+      background: #f0fdfa;
+    }
+
+    .check-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .check-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .check-id {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .tag-new {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .check-std {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .check-controls {
+      display: grid;
+      grid-template-columns: 1.2fr auto 1.2fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .check-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .res-btn {
+      flex: 1;
+      min-width: 56px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .res-btn.active-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border-color: var(--ok);
+    }
+
+    .res-btn.active-ng {
+      background: var(--ng-bg);
+      color: var(--ng);
+      border-color: var(--ng);
+    }
+
+    .res-btn.active-na {
+      background: var(--na-bg);
+      color: var(--na);
+      border-color: var(--na);
+    }
+
+    .check-controls input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .stat-box.ng-box {
+      background: var(--ng-bg);
+      border-color: #fca5a5;
+      color: var(--ng);
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-box.ng-box .stat-label {
+      color: var(--ng);
+      font-weight: 600;
+    }
+
+    .settings-toggle {
+      font-size: 12px;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      z-index: 20;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+
+    .bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 180px;
+    }
+
+    .btn-submit:hover { background: var(--primary-hover); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #statusBox {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    #statusBox.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+    #statusBox.err { display: block; background: var(--ng-bg); color: var(--ng); border: 1px solid #fca5a5; }
+    #statusBox.info { display: block; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div>
+      <h1>PQC Patrol Inspection Check Sheet</h1>
+      <div class="subtitle">บันทึกชื่อ &amp; การตรวจสอบ (A line / B line) • Dummy 2–5 ชื่อ + รูป + สรุปปัญหา</div>
+    </div>
+    <div class="badge-doc" id="docBadge">PQC-PI-B-001</div>
+  </div>
+</header>
+
+<main>
+  <div id="statusBox"></div>
+
+  <!-- 1. Header Info -->
+  <section class="card">
+    <h2 class="card-title">
+      <span>1. ข้อมูลรอบการตรวจ</span>
+      <button type="button" class="settings-toggle" id="toggleSettingsBtn">ตั้งค่า Webhook URL</button>
+    </h2>
+
+    <div id="settingsPanel" style="display:none; margin-bottom:12px; padding:10px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px;">
+      <div class="field">
+        <label for="webhookUrl">Google Apps Script Web App URL (/exec)</label>
+        <input type="url" id="webhookUrl" value="https://script.google.com/macros/s/AKfycbzINhQ_7bze1TB80p-gl0g3WNrG8uveuoYX5Gq9am8DPS8hEZVXtODFvlDHLajTv06G/exec" />
+      </div>
+      <p class="hint">URL ปลายทางถูกตั้งค่าเริ่มต้นเรียบร้อยแล้ว สามารถแก้ไขได้ที่นี่หากมีการ Deploy ลิงก์ใหม่</p>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="inpDate">วันที่ (Date)</label>
+        <input type="date" id="inpDate" />
+      </div>
+      <div class="field">
+        <label for="inpTime">เวลา (Time)</label>
+        <input type="time" id="inpTime" />
+      </div>
+      <div class="field">
+        <label for="inpRound">รอบตรวจ (ทุก 2 ชม.)</label>
+        <select id="inpRound">
+          <option value="08:00">08:00</option>
+          <option value="10:00">10:00</option>
+          <option value="12:00">12:00</option>
+          <option value="14:00">14:00</option>
+          <option value="16:00">16:00</option>
+          <option value="18:00">18:00</option>
+          <option value="20:00">20:00</option>
+          <option value="22:00">22:00</option>
+          <option value="00:00">00:00</option>
+          <option value="02:00">02:00</option>
+          <option value="04:00">04:00</option>
+          <option value="06:00">06:00</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="inpLine">Line</label>
+        <select id="inpLine">
+          <option value="A line">A line</option>
+          <option value="B line" selected>B line</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="inpShift">Shift</label>
+        <select id="inpShift">
+          <option value="A shift">A shift</option>
+          <option value="B shift">B shift</option>
+          <option value="Night shift">Night shift</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="inpStation">จุดตรวจ (Station)</label>
+        <select id="inpStation">
+          <option value="Pre cabinet (U-point)" selected>Pre cabinet (U-point)</option>
+          <option value="Door line">Door line</option>
+          <option value="Final (A-point)">Final (A-point)</option>
+          <option value="Test room">Test room</option>
+          <option value="Long term">Long term</option>
+          <option value="Packing (C-point)">Packing (C-point)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="inpPatrol">ผู้ตรวจสอบ (Patrol)</label>
+        <input type="text" id="inpPatrol" placeholder="เช่น EMP001 ชื่อผู้ตรวจ" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Dummy Names (2-5) + Test Detail + Photo -->
+  <section class="card">
+    <h2 class="card-title">
+      <span>2. รายชื่อ Dummy (2–5 ชื่อ) + รายละเอียดการทดสอบ + รูปภาพ</span>
+      <span id="dummyCountBadge" style="font-size:12px; color:#64748b;">0 / 5 ชื่อ</span>
+    </h2>
+
+    <div class="dummy-list" id="dummyListContainer"></div>
+    <p class="hint">กรอกอย่างน้อย 2 ชื่อ (สูงสุด 5 ชื่อ) สามารถระบุรายละเอียดการทดสอบและแนบรูปภาพ (บีบอัดอัตโนมัติให้เหมาะกับการส่งผ่าน Webhook) ของแต่ละคนได้</p>
+  </section>
+
+  <!-- 3. Inspection Checklist -->
+  <section class="card">
+    <h2 class="card-title">
+      <span id="checklistTitle">3. รายการตรวจสอบ — Pre cabinet (U-point)</span>
+      <span id="selectedCountBadge" style="font-size:12px; color:#64748b;">กรอกแล้ว 0 รายการ</span>
+    </h2>
+    <div id="checklistContainer"></div>
+  </section>
+
+  <!-- 4. Problem & Issue Summary -->
+  <section class="card">
+    <h2 class="card-title">
+      <span>4. Summary Problem (ช่องรวมข้อความเดียว)</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn-mini" id="insertTemplateBtn" style="color:var(--accent); border-color:var(--accent);">วางโครงสร้างเทมเพลต</button>
+        <button type="button" class="btn-mini" id="copySummaryBtn" style="color:var(--primary); border-color:var(--primary);">คัดลอกข้อความสรุป</button>
+      </div>
+    </h2>
+
+    <div class="field">
+      <label for="inpProblemNotes">พิมพ์หรือวางสรุปปัญหาทั้งหมดในช่องเดียว</label>
+      <textarea id="inpProblemNotes" style="min-height:300px; font-family:monospace; font-size:13.5px; line-height:1.55;" placeholder="Summary problem Long term
+B line A shift night
+19/12/2026
+Summary Problem
+
+Time  20:00-22:00
+1.560,750 plastic remains 9
+2.560,750 gasket gap 4
+..."></textarea>
+    </div>
+
+    <div class="field" style="margin-top:10px;">
+      <label for="inpIssueCount">ผลรวมจำนวนปัญหา (นับรวมตัวเลขท้ายบรรทัดอัตโนมัติ แก้ไขเองได้)</label>
+      <input type="number" id="inpIssueCount" min="0" value="0" />
+    </div>
+  </section>
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button type="button" class="btn-secondary" id="clearResultsBtn">ล้างผลการตรวจ</button>
+    <button type="button" class="btn-submit" id="submitBtn">บันทึกและส่งข้อมูล</button>
+  </div>
+</div>
+
+<script>
+  const STATION_CONFIG = {
+    'Pre cabinet (U-point)': {
+      sheetName: 'U_point',
+      docNo: 'PQC-PI-B-001',
+      items: [
+        { id: 'CHK-001', name: 'Inner liner AS (Deformation / รูเจาะ)', std: 'ไม่เสียรูป รูเจาะครบถ้วนตาม Spec' },
+        { id: 'CHK-002', name: 'Wiring -V as / AIM', std: 'เดินสายไฟถูกต้อง แน่นหนา ไม่ตึงรั้ง' },
+        { id: 'CHK-003', name: 'Soft tape / KAT tape / AL tape', std: 'ติดเทปครบถ้วนตามตำแหน่ง ไม่หลุดร่อน' },
+        { id: 'CHK-004', name: 'Side plate Appearance (Dent / Scratch)', std: 'ไม่มีรอยบุบ รอยขีดข่วน' },
+        { id: 'CHK-005', name: 'Side plate Gap & Reinforce plate', std: 'Gap <= 1.0 mm, ใส่ Reinforce plate ครบ' },
+        { id: 'CHK-006', name: 'Rear plate Assembly', std: 'ประกอบแนบสนิท ตรงตำแหน่ง ไม่มีช่องว่าง' },
+        { id: 'CHK-007', name: 'Front plate AS (Gap & Step)', std: 'Gap <= 1.0 mm, Step <= 0.5 mm' },
+        { id: 'CHK-008', name: 'Screw Torque (Beam / Comp / Feet)', std: 'Beam > 0.5 Nm, Comp/Feet > 2.0 Nm' },
+        { id: 'CHK-009', name: 'Before Urethen (Pipe & Drain hose)', std: 'Pipe 60-80 mm, Drain hose 7-10 mm' },
+        { id: 'CHK-010', name: 'After Urethen (Wave pipe)', std: 'Wave pipe <= 0.22 mm' },
+        {
+          id: 'CHK-011',
+          name: 'ท่อทำน้ำแข็ง (การหยอดกาวร้อน / มาร์ค / คราบภายในท่อ)',
+          std: 'หยอดกาวร้อนเรียบร้อย มาร์คครบถ้วนตรงตำแหน่ง ไม่มีคราบ/สิ่งแปลกปลอมภายในท่อ',
+          isNew: true
+        }
+      ]
+    },
+    'Door line': {
+      sheetName: 'Door_line',
+      docNo: 'PQC-PI-B-002',
+      items: [
+        { id: 'CHK-012', name: 'Door Sheet (ตัดฟิล์ม / Dent / Scratch)', std: 'ตัดฟิล์มเรียบร้อย ไม่มีรอยบุบ รอยขีดข่วน' },
+        { id: 'CHK-013', name: 'Liner Thickness', std: 'Thickness >= 0.7 mm' },
+        { id: 'CHK-014', name: 'Gasket (Appearance / จัดเก็บ / ความสะอาด)', std: 'สะอาด ไม่บิดเบี้ยว จัดเก็บตามมาตรฐาน' },
+        { id: 'CHK-015', name: 'Before Urethen (ลอกฟิล์ม / Soft / Felt tape)', std: 'ลอกฟิล์ม ติด Soft tape (รุ่นสี SS ติด Felt tape)' },
+        { id: 'CHK-016', name: 'After Urethen (URT leak / Gasket unlock)', std: 'ไม่มี URT leak, Gasket ไม่หลุดล็อก' },
+        { id: 'CHK-017', name: 'การดึง Gasket (Pull test)', std: 'ดึงแน่นไม่หลุด คืนตัวแนบสนิท' },
+        { id: 'CHK-018', name: 'First Sample Measurement', std: 'ขนาดตรง Drawing / Model Spec' }
+      ]
+    },
+    'Final (A-point)': {
+      sheetName: 'A_point',
+      docNo: 'PQC-PI-B-003',
+      items: [
+        { id: 'CHK-019', name: 'Eva leak check (Calibrate ทุก 2 ชม.)', std: 'ไม่รั่ว (Calibrate เครื่องทุก 2 ชม.)' },
+        { id: 'CHK-020', name: 'Compressor Type & Barcode', std: 'ชนิดและ Barcode ตรงตาม Model Spec' },
+        { id: 'CHK-021', name: 'Terminal Cover & Ground Wire', std: 'Torque 1.2 / 0.7 Nm' },
+        { id: 'CHK-022', name: 'PCB Box, ESD & Lokring', std: 'ระยะห่าง > 1 mm, ESD ปกติ' },
+        { id: 'CHK-023', name: 'Door parallel & Shelf gap', std: 'Door parallel < 0.5 mm, Shelf gap 7±1.5 mm' }
+      ]
+    },
+    'Test room': {
+      sheetName: 'Test_room',
+      docNo: 'PQC-PI-B-004',
+      items: [
+        { id: 'CHK-024', name: 'Evaporator & Lokring', std: 'ประกอบสมบูรณ์ ไม่รั่วซึม' },
+        { id: 'CHK-025', name: 'PCB Box & Profting / Dummy test', std: 'ผ่านการทดสอบ Profting / Dummy' },
+        { id: 'CHK-026', name: 'Cycle Exhausting & R600a', std: '< 6 Pa / < 3 Pa' },
+        { id: 'CHK-027', name: 'Charging tube & Pipe', std: 'Charging tube 0.67-0.7 mm, Pipe >= 3 mm' },
+        { id: 'CHK-028', name: 'Display AS., Sensor & Water pipe', std: 'แสดงผลปกติ สายไม่หลุด' }
+      ]
+    },
+    'Long term': {
+      sheetName: 'Long_term',
+      docNo: 'PQC-PI-B-005',
+      items: [
+        { id: 'CHK-029', name: 'Pockets & Drawers (ล้อ/น้ำมัน)', std: 'เลื่อนลื่น ไม่ติดขัด ไม่มีคราบน้ำมัน' },
+        { id: 'CHK-030', name: 'Insert Pin & Lamp cover', std: 'ติดตั้งแน่นหนา ไม่หลุด/แตกร้าว' },
+        { id: 'CHK-031', name: 'Logo (ชนิด/ระยะการติด)', std: 'ตรงรุ่น ระยะถูกต้อง ไม่เอียง' },
+        { id: 'CHK-032', name: 'Printing Part (Energy label/Booklet/Warranty)', std: 'ครบถ้วน ตรงรุ่น สะอาด' }
+      ]
+    },
+    'Packing (C-point)': {
+      sheetName: 'C_point',
+      docNo: 'PQC-PI-B-006',
+      items: [
+        { id: 'CHK-033', name: 'Carton box & Packing label', std: 'กล่องสมบูรณ์ Label ตรงรุ่น' },
+        { id: 'CHK-034', name: 'Bottom/Upper Cushion & PE bag', std: 'รองครบถ้วน ไม่ฉีกขาด' },
+        { id: 'CHK-035', name: 'PP Band', std: 'Overlap < 1.5 mm, รอยเชื่อม > 20 mm' },
+        { id: 'CHK-036', name: 'Screw Torque (Hinge / Comp)', std: 'Hinge >= 2.5/2.0 Nm, Comp >= 3.5 Nm' }
+      ]
+    }
+  };
+
+  let itemStates = {};
+  let dummyStates = Array.from({ length: 5 }, () => ({
+    name: '',
+    testDetail: '',
+    photoDataUrl: '',
+    photoName: ''
+  }));
+  let manualIssueOverride = false;
+  const TIME_SLOTS_BY_SHIFT = {
+    'Night shift': ['20:00-22:00', '22:10-00:10', '01:00-03:00', '03:00-05:10', '05:30-08:00'],
+    'A shift': ['08:00-10:00', '10:10-12:10', '13:00-15:00', '15:00-17:10', '17:30-20:00'],
+    'B shift': ['08:00-10:00', '10:10-12:10', '13:00-15:00', '15:00-17:10', '17:30-20:00']
+  };
+  let summarySlotData = {};
+
+  function getActiveTimeSlots() {
+    const shift = document.getElementById('inpShift').value;
+    return TIME_SLOTS_BY_SHIFT[shift] || TIME_SLOTS_BY_SHIFT['Night shift'];
+  }
+
+  function formatDateDDMMYYYY(isoDate) {
+    if (!isoDate) return '';
+    const p = isoDate.split('-');
+    return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : isoDate;
+  }
+
+  function renderSummarySlots(forceReplace = false) {
+    const ta = document.getElementById('inpProblemNotes');
+    if (!ta) return;
+    if (forceReplace || !ta.value.trim()) {
+      ta.value = buildSummaryText();
+    }
+    updateSummaryPreview();
+  }
+
+  function buildSummaryText() {
+    const station = document.getElementById('inpStation').value;
+    const line = document.getElementById('inpLine').value;
+    const shift = document.getElementById('inpShift').value;
+    const dateStr = formatDateDDMMYYYY(document.getElementById('inpDate').value);
+    const shiftLabel = shift === 'Night shift' ? 'A shift night' : shift;
+
+    let lines = [
+      `Summary problem ${station}`,
+      `${line} ${shiftLabel}`,
+      `${dateStr}`,
+      `Summary Problem`,
+      ``
+    ];
+
+    const slots = getActiveTimeSlots();
+    slots.forEach(slot => {
+      const arr = summarySlotData[slot] || ['', '', '', '', ''];
+      lines.push(`Time  ${slot}`);
+      for (let i = 0; i < 5; i++) {
+        const txt = (arr[i] || '').trim();
+        lines.push(`${i + 1}.${txt}`);
+      }
+      lines.push(``);
+    });
+
+    return lines.join('\n').trim();
+  }
+
+  function updateSummaryPreview() {
+    const ta = document.getElementById('inpProblemNotes');
+    if (!ta) return;
+    if (!manualIssueOverride) {
+      let total = 0;
+      ta.value.split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        // Match lines starting with 1. - 5. that end with a number (e.g. "1.560,750 plastic remains 9")
+        if (/^\d+\./.test(trimmed)) {
+          const m = trimmed.match(/\s(\d+)$/);
+          if (m) total += Number(m[1]);
+        }
+      });
+      const inpCount = document.getElementById('inpIssueCount');
+      if (inpCount) inpCount.value = total;
+    }
+  }
+
+  function setStatus(type, msg) {
+    const box = document.getElementById('statusBox');
+    box.className = type;
+    box.textContent = msg;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function clearStatus() {
+    const box = document.getElementById('statusBox');
+    box.className = '';
+    box.style.display = '';
+    box.textContent = '';
+  }
+
+  function initDateTime() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    document.getElementById('inpDate').value =
+      `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    document.getElementById('inpTime').value =
+      `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+
+    const h = Math.floor(now.getHours() / 2) * 2;
+    const roundVal = `${pad(h)}:00`;
+    const roundEl = document.getElementById('inpRound');
+    if ([...roundEl.options].some(o => o.value === roundVal)) {
+      roundEl.value = roundVal;
+    }
+  }
+
+  function compressImageToDataUrl(file, maxSize = 800, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > height && width > maxSize) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else if (height >= width && height > maxSize) {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderDummyList() {
+    const container = document.getElementById('dummyListContainer');
+    container.innerHTML = '';
+
+    dummyStates.forEach((d, idx) => {
+      const requiredTag = idx < 2 ? ' (บังคับ *)' : ' (ถ้ามี)';
+      const row = document.createElement('div');
+      row.className = 'dummy-row';
+      row.innerHTML = `
+        <div class="dummy-row-head">
+          <span>Dummy คนที่ ${idx + 1}${requiredTag}</span>
+          <span style="font-size:12px; color:#64748b;">${d.photoName ? 'มีรูปแนบแล้ว' : 'ยังไม่มีรูป'}</span>
+        </div>
+        <div class="dummy-fields">
+          <div class="field">
+            <label>ชื่อ / รหัสพนักงาน</label>
+            <input type="text" data-d-idx="${idx}" data-d-field="name" placeholder="เช่น EMP001 สมชาย" value="${(d.name || '').replace(/"/g, '&quot;')}" />
+          </div>
+          <div class="field">
+            <label>รายละเอียดการทดสอบ (Test Detail)</label>
+            <input type="text" data-d-idx="${idx}" data-d-field="testDetail" placeholder="เช่น ทดสอบจุดหยอดกาว / Pull test / วัดค่า" value="${(d.testDetail || '').replace(/"/g, '&quot;')}" />
+          </div>
+        </div>
+        <div class="dummy-photo-box">
+          <input type="file" accept="image/*" capture="environment" data-d-photo="${idx}" style="font-size:12.5px;" />
+          <img class="photo-preview ${d.photoDataUrl ? 'has-img' : ''}" src="${d.photoDataUrl || ''}" alt="Dummy photo" />
+          ${d.photoDataUrl ? `<button type="button" class="btn-mini" data-d-clear-photo="${idx}">ลบรูป</button>` : ''}
+        </div>
+      `;
+      container.appendChild(row);
+    });
+
+    container.querySelectorAll('input[data-d-field]').forEach(inp => {
+      inp.addEventListener('input', e => {
+        const idx = Number(e.target.getAttribute('data-d-idx'));
+        const field = e.target.getAttribute('data-d-field');
+        dummyStates[idx][field] = e.target.value;
+        updateDummyCount();
+      });
+    });
+
+    container.querySelectorAll('input[type="file"][data-d-photo]').forEach(inp => {
+      inp.addEventListener('change', async e => {
+        const idx = Number(e.target.getAttribute('data-d-photo'));
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageToDataUrl(file);
+          dummyStates[idx].photoDataUrl = dataUrl;
+          dummyStates[idx].photoName = file.name;
+          renderDummyList();
+        } catch (err) {
+          setStatus('err', 'ไม่สามารถอ่านไฟล์รูปภาพได้');
+        }
+      });
+    });
+
+    container.querySelectorAll('button[data-d-clear-photo]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const idx = Number(e.target.getAttribute('data-d-clear-photo'));
+        dummyStates[idx].photoDataUrl = '';
+        dummyStates[idx].photoName = '';
+        renderDummyList();
+      });
+    });
+
+    updateDummyCount();
+  }
+
+  function updateDummyCount() {
+    const count = dummyStates.filter(d => (d.name || '').trim()).length;
+    document.getElementById('dummyCountBadge').textContent = `${count} / 5 ชื่อ`;
+  }
+
+  function updateSummaryStats() {
+    const station = document.getElementById('inpStation').value;
+    const cfg = STATION_CONFIG[station];
+    let total = 0;
+    cfg.items.forEach(it => {
+      const st = itemStates[it.id];
+      if (st && st.result) total++;
+    });
+    document.getElementById('selectedCountBadge').textContent = `กรอกแล้ว ${total} / ${cfg.items.length} รายการ`;
+    updateSummaryPreview();
+  }
+
+  function renderChecklist() {
+    const station = document.getElementById('inpStation').value;
+    const cfg = STATION_CONFIG[station];
+    document.getElementById('docBadge').textContent = cfg.docNo;
+    document.getElementById('checklistTitle').textContent = `3. รายการตรวจสอบ — ${station}`;
+
+    const container = document.getElementById('checklistContainer');
+    container.innerHTML = '';
+
+    cfg.items.forEach(it => {
+      if (!itemStates[it.id]) {
+        itemStates[it.id] = { operator: '', result: '', actual: '' };
+      }
+      const st = itemStates[it.id];
+
+      const card = document.createElement('div');
+      card.className = 'check-item' + (it.isNew ? ' is-new' : '');
+
+      card.innerHTML = `
+        <div class="check-head">
+          <div class="check-name">
+            <span class="check-id">${it.id}</span>${it.name}
+          </div>
+          ${it.isNew ? '<span class="tag-new">รายการเพิ่มใหม่</span>' : ''}
+        </div>
+        <div class="check-std"><strong>มาตรฐาน:</strong> ${it.std}</div>
+        <div class="check-controls">
+          <input type="text" placeholder="Operator (รหัส / ชื่อ)" value="${st.operator.replace(/"/g, '&quot;')}" data-id="${it.id}" data-field="operator" />
+          <div class="btn-group">
+            <button type="button" class="res-btn ${st.result === 'OK' ? 'active-ok' : ''}" data-id="${it.id}" data-res="OK">OK</button>
+            <button type="button" class="res-btn ${st.result === 'NG' ? 'active-ng' : ''}" data-id="${it.id}" data-res="NG">NG</button>
+            <button type="button" class="res-btn ${st.result === 'N/A' ? 'active-na' : ''}" data-id="${it.id}" data-res="N/A">N/A</button>
+          </div>
+          <input type="text" placeholder="ค่าที่วัดได้จริง / รายละเอียด" value="${st.actual.replace(/"/g, '&quot;')}" data-id="${it.id}" data-field="actual" />
+        </div>
+      `;
+
+      container.appendChild(card);
+    });
+
+    container.querySelectorAll('input[data-field]').forEach(inp => {
+      inp.addEventListener('input', e => {
+        const id = e.target.getAttribute('data-id');
+        const field = e.target.getAttribute('data-field');
+        itemStates[id][field] = e.target.value;
+      });
+    });
+
+    container.querySelectorAll('button[data-res]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const id = e.target.getAttribute('data-id');
+        const res = e.target.getAttribute('data-res');
+        itemStates[id].result = itemStates[id].result === res ? '' : res;
+        manualIssueOverride = false;
+        renderChecklist();
+      });
+    });
+
+    updateSummaryStats();
+  }
+
+  document.getElementById('inpIssueCount').addEventListener('input', () => {
+    manualIssueOverride = true;
+    updateSummaryStats();
+  });
+
+  document.getElementById('inpStation').addEventListener('change', () => {
+    clearStatus();
+    manualIssueOverride = false;
+    renderChecklist();
+  });
+
+  document.getElementById('toggleSettingsBtn').addEventListener('click', () => {
+    const p = document.getElementById('settingsPanel');
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  });
+
+  document.getElementById('clearResultsBtn').addEventListener('click', () => {
+    const station = document.getElementById('inpStation').value;
+    const cfg = STATION_CONFIG[station];
+    cfg.items.forEach(it => {
+      itemStates[it.id] = { operator: '', result: '', actual: '' };
+    });
+    manualIssueOverride = false;
+    document.getElementById('inpProblemNotes').value = '';
+    renderChecklist();
+    clearStatus();
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', async () => {
+    const url = document.getElementById('webhookUrl').value.trim();
+    if (!url) {
+      setStatus('err', 'กรุณาระบุ Webhook URL ในส่วนตั้งค่า');
+      return;
+    }
+
+    const activeDummies = dummyStates
+      .filter(d => (d.name || '').trim())
+      .slice(0, 5)
+      .map(d => ({
+        name: d.name.trim(),
+        testDetail: (d.testDetail || '').trim(),
+        photoName: d.photoName || '',
+        photoDataUrl: d.photoDataUrl || ''
+      }));
+
+    if (activeDummies.length < 2) {
+      setStatus('err', 'กรุณากรอกรายชื่อ Dummy อย่างน้อย 2 ชื่อ (สูงสุด 5 ชื่อ)');
+      return;
+    }
+
+    const dummyNames = activeDummies.map(d => d.name);
+    const station = document.getElementById('inpStation').value;
+    const cfg = STATION_CONFIG[station];
+    const date = document.getElementById('inpDate').value;
+    const time = document.getElementById('inpTime').value;
+    const round = document.getElementById('inpRound').value;
+    const line = document.getElementById('inpLine').value;
+    const shift = document.getElementById('inpShift').value;
+    const patrol = document.getElementById('inpPatrol').value.trim();
+
+    const rows = [];
+    let ngCount = 0;
+    cfg.items.forEach(it => {
+      const st = itemStates[it.id] || {};
+      if (st.result) {
+        if (st.result === 'NG') ngCount++;
+        rows.push({
+          date,
+          time,
+          round,
+          line,
+          shift,
+          station,
+          patrol,
+          operator: (st.operator || '').trim(),
+          item: it.name,
+          standard: it.std,
+          result: st.result,
+          actual: (st.actual || '').trim()
+        });
+      }
+    });
+
+    if (rows.length === 0) {
+      setStatus('err', 'กรุณาเลือกผลตรวจ (OK / NG / N/A) อย่างน้อย 1 รายการก่อนส่ง');
+      return;
+    }
+
+    const totalIssueCount = Math.max(0, Number(document.getElementById('inpIssueCount').value || ngCount));
+    const problemNotes = document.getElementById('inpProblemNotes').value.trim();
+
+    const payload = {
+      submittedAt: new Date().toISOString(),
+      station,
+      dummyNames,
+      dummyDetails: activeDummies,
+      problemSummary: {
+        ngCount,
+        totalIssueCount,
+        notes: problemNotes
+      },
+      rows
+    };
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'กำลังส่งข้อมูล...';
+    setStatus('info', `กำลังส่ง ${rows.length} รายการไปยังชีต ${cfg.sheetName}...`);
+
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      setStatus(
+        'ok',
+        `ส่งข้อมูลเรียบร้อยแล้ว (${rows.length} รายการ • Dummy ${activeDummies.length} ชื่อ • รวมปัญหา ${totalIssueCount} รายการ) กรุณาตรวจสอบที่แท็บชีต ${cfg.sheetName}`
+      );
+    } catch (err) {
+      setStatus('err', 'ส่งข้อมูลไม่สำเร็จ: ' + (err.message || err));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'บันทึกและส่งข้อมูล';
+    }
+  });
+
+  document.getElementById('inpShift').addEventListener('change', () => renderSummarySlots(false));
+  document.getElementById('inpLine').addEventListener('change', updateSummaryPreview);
+  document.getElementById('inpDate').addEventListener('change', updateSummaryPreview);
+  document.getElementById('inpProblemNotes').addEventListener('input', () => {
+    manualIssueOverride = false;
+    updateSummaryPreview();
+  });
+  document.getElementById('insertTemplateBtn').addEventListener('click', () => {
+    renderSummarySlots(true);
+    setStatus('info', 'วางโครงสร้างเทมเพลต Summary Problem ตามจุดตรวจ/กะ/วันที่ปัจจุบันแล้ว');
+  });
+  document.getElementById('copySummaryBtn').addEventListener('click', () => {
+    const ta = document.getElementById('inpProblemNotes');
+    const txt = ta.value;
+    navigator.clipboard.writeText(txt).then(() => {
+      setStatus('ok', 'คัดลอกข้อความ Summary Problem เรียบร้อยแล้ว');
+    }).catch(() => {
+      ta.select();
+      document.execCommand('copy');
+      setStatus('ok', 'คัดลอกข้อความ Summary Problem เรียบร้อยแล้ว');
+    });
+  });
+
+  initDateTime();
+  renderDummyList();
+  renderSummarySlots();
+  renderChecklist();
+</script>
+</body>
+</html>
