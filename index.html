@@ -28,6 +28,9 @@
     header { background: var(--primary); color: #fff; padding: 16px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     header h1 { margin: 0; font-size: 20px; }
     .badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-select { width: auto; min-height: 34px; padding: 4px 10px; font-size: 13px; font-weight: 600; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.18); color: #fff; cursor: pointer; }
+    .lang-select option { color: #0f172a; background: #fff; }
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .tab-btn { padding: 10px 18px; border: 1px solid var(--border); background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -90,10 +93,17 @@
   <div class="container">
     <header>
       <div>
-        <h1>PQC Online Check Sheet (แบบเช็กชีตออนไลน์)</h1>
-        <small>กรอกผ่านมือถือได้ทันที + ซิงก์ข้อมูลออนไลน์อัตโนมัติ (สำรองข้อมูลในเครื่อง)</small>
+        <h1 data-i18n="appTitle">PQC Online Check Sheet (แบบเช็กชีตออนไลน์)</h1>
+        <small data-i18n="appSubtitle">กรอกผ่านมือถือได้ทันที + ซิงก์ข้อมูลออนไลน์อัตโนมัติ (สำรองข้อมูลในเครื่อง)</small>
       </div>
-      <span class="badge" id="syncStatusBadge">Offline / Local Ready</span>
+      <div class="header-actions">
+        <select id="langSelect" class="lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+          <option value="th">🇹🇭 ไทย</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="zh">🇨🇳 中文</option>
+        </select>
+        <span class="badge" id="syncStatusBadge">Offline / Local Ready</span>
+      </div>
     </header>
 
     <div id="wechatBanner" class="hidden no-print" style="background:#fef3c7; border:1px solid #f59e0b; border-left:5px solid #d97706; border-radius:10px; padding:12px 14px; margin-bottom:14px; font-size:13px; color:#78350f;">
@@ -103,8 +113,8 @@
     </div>
 
     <div class="tabs no-print">
-      <button class="tab-btn active" onclick="switchTab('form')">📝 บันทึกการตรวจ (Inspection Form)</button>
-      <button class="tab-btn" onclick="switchTab('dashboard')">📊 Logs Dashboard &amp; ดึง Report</button>
+      <button class="tab-btn active" data-i18n="tabForm" onclick="switchTab('form')">📝 บันทึกการตรวจ (Inspection Form)</button>
+      <button class="tab-btn" data-i18n="tabDashboard" onclick="switchTab('dashboard')">📊 Logs Dashboard &amp; ดึง Report</button>
     </div>
 
     <!-- FORM TAB -->
@@ -121,20 +131,20 @@
         <input type="hidden" id="cfgWebhookUrl" />
       </div>
       <div class="card" style="border-left:5px solid #15803d;">
-        <h2>0. โปรไฟล์พนักงานบนมือถือเครื่องนี้ (Staff Self-Entry / BYOD)</h2>
+        <h2 data-i18n="sec0Title">0. โปรไฟล์พนักงานบนมือถือเครื่องนี้ (Staff Self-Entry / BYOD)</h2>
         <p class="hint">จำรหัส/ชื่อพนักงานและจุดประจำของเครื่องนี้ไว้ — เวลาเปิดครั้งถัดไปไม่ต้องกรอกซ้ำ และส่งออกแพ็กเกจ (JSON) ให้หัวหน้ารวมข้อมูลได้</p>
         <div class="grid">
           <div><label>รหัสพนักงาน (Emp ID)</label><input type="text" id="profEmpId" placeholder="เช่น 260842" onchange="saveStaffProfile()" /></div>
           <div><label>ชื่อ-นามสกุล พนักงาน</label><input type="text" id="profEmpName" placeholder="เช่น นายปุณณวันต์ หวนโคกสูง" onchange="saveStaffProfile()" /></div>
           <div><label>วันที่เริ่มจุดงาน (เช็ค 21 วัน)</label><input type="date" id="profStartDate" onchange="saveStaffProfile()" /></div>
           <div style="display:flex; align-items:end; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-success" onclick="applyProfileToStation()">⚡ ใส่ชื่อฉันลงช่อง #1</button>
-            <button type="button" class="btn btn-outline" onclick="exportStaffPackage()">📤 ส่งออกข้อมูลฉัน (JSON)</button>
+            <button type="button" class="btn btn-success" data-i18n="btnApplyProfile" onclick="applyProfileToStation()">⚡ ใส่ชื่อฉันลงช่อง #1</button>
+            <button type="button" class="btn btn-outline" data-i18n="btnExportJson" onclick="exportStaffPackage()">📤 ส่งออกข้อมูลฉัน (JSON)</button>
           </div>
         </div>
       </div>
       <div class="card">
-        <h2>1. ข้อมูลกะ สถานี และผู้ตรวจสอบ (Patrol)</h2>
+        <h2 data-i18n="sec1Title">1. ข้อมูลกะ สถานี และผู้ตรวจสอบ (Patrol)</h2>
         <div class="grid">
           <div><label>วันที่ตรวจ</label><input type="date" id="inpDate" onchange="onContextChange()" /></div>
           <div><label>เวลา</label><input type="time" id="inpTime" /></div>
@@ -188,7 +198,7 @@
       </div>
 
       <div class="card">
-        <h2>2. ข้อมูลผลิตภัณฑ์ (Product / Barcode)</h2>
+        <h2 data-i18n="sec2Title">2. ข้อมูลผลิตภัณฑ์ (Product / Barcode)</h2>
         <div class="grid">
           <div>
             <label>Barcode / Serial No.</label>
@@ -221,13 +231,13 @@
       </div>
 
       <div class="card">
-        <h2>3. ประเมินคะแนน &amp; ทดสอบ Dummy รายบุคคลโดย Patrol <span id="headcountBadge" style="font-size:12px; color:#64748b;"></span></h2>
+        <h2 data-i18n-prefix="sec3Title">3. ประเมินคะแนน &amp; ทดสอบ Dummy รายบุคคลโดย Patrol <span id="headcountBadge" style="font-size:12px; color:#64748b;"></span></h2>
         <p class="hint">ดึงรายชื่อเริ่มต้นอัตโนมัติ แก้ไข/เปลี่ยนคนได้ทุกช่อง — <b>🧪 Dummy Test สามารถบันทึกได้เพียงวันละ 1 ครั้งต่อคน</b> (Patrol Check บันทึกได้ทุกๆ 2 ชั่วโมงตามรอบ)</p>
         <div id="operatorsContainer"></div>
       </div>
 
       <div class="card">
-        <h2>4. รายการตรวจสอบประจำสถานี (Checklist &amp; รูปถ่ายหลักฐาน)</h2>
+        <h2 data-i18n="sec4Title">4. รายการตรวจสอบประจำสถานี (Checklist &amp; รูปถ่ายหลักฐาน)</h2>
         <p class="hint">ถ่ายรูปหรืออัปโหลดรูปภาพประกอบได้ทุกหัวข้อการตรวจ (ย่อขนาดอัตโนมัติก่อนบันทึกในเครื่อง)</p>
         <div id="checklistContainer"></div>
         <div style="margin-top:12px;">
@@ -237,7 +247,7 @@
       </div>
 
       <div class="card">
-        <h2>5. สรุปผลการตรวจประจำรอบ / ประจำกะ (Summary)</h2>
+        <h2 data-i18n="sec5Title">5. สรุปผลการตรวจประจำรอบ / ประจำกะ (Summary)</h2>
         <p class="hint">สามารถพิมพ์หรือวางชุดข้อความสรุป (Summary Problem) ได้ทั้งก้อนโดยตรง เช่น ก๊อปปี้จากแชตมาวางในช่องเดียวได้เลย</p>
         <div class="grid" style="margin-bottom:10px;">
           <div>
@@ -260,8 +270,8 @@
       </div>
 
       <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:24px;" class="no-print">
-        <button class="btn btn-outline" type="button" onclick="resetForm()">ล้างฟอร์ม</button>
-        <button class="btn btn-primary" type="button" onclick="saveRecord()">💾 บันทึกการตรวจ (ในเครื่อง)</button>
+        <button class="btn btn-outline" type="button" data-i18n="btnReset" onclick="resetForm()">ล้างฟอร์ม</button>
+        <button class="btn btn-primary" type="button" data-i18n="btnSave" onclick="saveRecord()">💾 บันทึกการตรวจ (ในเครื่อง)</button>
       </div>
     </div>
 
@@ -307,7 +317,7 @@
       </div>
 
       <div class="kpi-grid">
-        <div class="kpi"><div class="num" id="kpiTotal">0</div><div>รายการทั้งหมด</div></div>
+        <div class="kpi"><div class="num" id="kpiTotal">0</div><div data-i18n="kpiTotalLabel">รายการทั้งหมด</div></div>
         <div class="kpi"><div class="num" id="kpiOK" style="color:var(--success)">0</div><div>Checklist OK</div></div>
         <div class="kpi"><div class="num" id="kpiNG" style="color:var(--danger)">0</div><div>Checklist NG</div></div>
         <div class="kpi"><div class="num" id="kpiDummyNG" style="color:var(--warning)">0</div><div>Dummy NG (รายคน)</div></div>
@@ -316,14 +326,14 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
-          <h2 style="margin:0;">สรุปรายสถานี (Station Breakdown)</h2>
+          <h2 style="margin:0;" data-i18n="dashStationTitle">สรุปรายสถานี (Station Breakdown)</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
-            <button class="btn btn-success" onclick="exportCSV()">📥 Export CSV</button>
-            <button class="btn btn-primary" onclick="copyCSVForWeChat()">📋 คัดลอก CSV (วางใน WeChat)</button>
-            <button class="btn btn-warning" onclick="window.print()">🖨️ พิมพ์ / Save PDF Report</button>
+            <button class="btn btn-success" data-i18n="btnExportCsv" onclick="exportCSV()">📥 Export CSV</button>
+            <button class="btn btn-primary" data-i18n="btnCopyCsv" onclick="copyCSVForWeChat()">📋 คัดลอก CSV (วางใน WeChat)</button>
+            <button class="btn btn-warning" data-i18n="btnPrint" onclick="window.print()">🖨️ พิมพ์ / Save PDF Report</button>
             <label class="btn btn-outline" style="margin:0; cursor:pointer;">📥 นำเข้าไฟล์พนักงาน (JSON)<input type="file" accept=".json,application/json" style="display:none;" onchange="importStaffPackage(this)" /></label>
-            <button class="btn btn-outline" onclick="copyStaffPackageJSON()">📋 คัดลอก JSON (ส่ง WeChat)</button>
-            <button class="btn btn-danger" onclick="clearLogs()">ล้างประวัติ</button>
+            <button class="btn btn-outline" data-i18n="btnCopyJson" onclick="copyStaffPackageJSON()">📋 คัดลอก JSON (ส่ง WeChat)</button>
+            <button class="btn btn-danger" data-i18n="btnClear" onclick="clearLogs()">ล้างประวัติ</button>
           </div>
         </div>
         <div style="overflow-x:auto; margin-bottom:16px;">
@@ -338,8 +348,8 @@
 
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <h2 style="margin:0;">สรุปผลการตรวจที่บันทึกไว้ (Shift / Round Summaries)</h2>
-          <button class="btn btn-primary btn-sm" onclick="copyFormattedSummary()">📋 คัดลอกรายงานรูปแบบแชต (Summary Problem)</button>
+          <h2 style="margin:0;" data-i18n="dashSummaryTitle">สรุปผลการตรวจที่บันทึกไว้ (Shift / Round Summaries)</h2>
+          <button class="btn btn-primary btn-sm" data-i18n="btnCopySummary" onclick="copyFormattedSummary()">📋 คัดลอกรายงานรูปแบบแชต (Summary Problem)</button>
         </div>
         <div style="margin-bottom:12px;">
           <label>ตัวอย่างข้อความรายงานพร้อมส่ง (ดึงตาม Filter Line / Shift / Station ด้านบน)</label>
@@ -356,7 +366,7 @@
       </div>
 
       <div class="card">
-        <h2>ประวัติการตรวจ (Patrol &amp; Individual Evaluation Logs)</h2>
+        <h2 data-i18n="dashLogsTitle">ประวัติการตรวจ (Patrol &amp; Individual Evaluation Logs)</h2>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -378,6 +388,144 @@
   </div>
 
   <script>
+
+    const LANG_KEY = 'pqc_ui_lang';
+    const I18N = {
+      th: {
+        appTitle: 'PQC Online Check Sheet (แบบเช็กชีตออนไลน์)',
+        appSubtitle: 'กรอกผ่านมือถือได้ทันที + ซิงก์ข้อมูลออนไลน์อัตโนมัติ (สำรองข้อมูลในเครื่อง)',
+        tabForm: '📝 บันทึกการตรวจ (Inspection Form)',
+        tabDashboard: '📊 Logs Dashboard & ดึง Report',
+        sec0Title: '0. โปรไฟล์พนักงานบนมือถือเครื่องนี้ (Staff Self-Entry / BYOD)',
+        sec1Title: '1. ข้อมูลกะ สถานี และผู้ตรวจสอบ (Patrol)',
+        sec2Title: '2. ข้อมูลผลิตภัณฑ์ (Product / Barcode)',
+        sec3Title: '3. ประเมินคะแนน & ทดสอบ Dummy รายบุคคลโดย Patrol',
+        sec4Title: '4. รายการตรวจสอบประจำสถานี (Checklist & รูปถ่ายหลักฐาน)',
+        sec5Title: '5. สรุปผลการตรวจประจำรอบ / ประจำกะ (Summary)',
+        btnApplyProfile: '⚡ ใส่ชื่อฉันลงช่อง #1',
+        btnExportJson: '📤 ส่งออกข้อมูลฉัน (JSON)',
+        btnReset: 'ล้างฟอร์ม',
+        btnSave: '💾 บันทึกการตรวจ (ในเครื่อง)',
+        kpiTotalLabel: 'รายการทั้งหมด',
+        dashStationTitle: 'สรุปรายสถานี (Station Breakdown)',
+        btnExportCsv: '📥 Export CSV',
+        btnCopyCsv: '📋 คัดลอก CSV (วางใน WeChat)',
+        btnPrint: '🖨️ พิมพ์ / Save PDF Report',
+        btnCopyJson: '📋 คัดลอก JSON (ส่ง WeChat)',
+        btnClear: 'ล้างประวัติ',
+        dashSummaryTitle: 'สรุปผลการตรวจที่บันทึกไว้ (Shift / Round Summaries)',
+        btnCopySummary: '📋 คัดลอกรายงานรูปแบบแชต (Summary Problem)',
+        dashLogsTitle: 'ประวัติการตรวจ (Patrol & Individual Evaluation Logs)',
+        connOnline: 'เชื่อมต่อแล้ว',
+        connOffline: 'ไม่ได้เชื่อมต่อ',
+        connChecking: 'กำลังตรวจสอบการเชื่อมต่อ...',
+        connCheckingShort: 'กำลังตรวจสอบ...',
+        pendingQueue: 'ค้างส่ง'
+      },
+      en: {
+        appTitle: 'PQC Online Check Sheet',
+        appSubtitle: 'Mobile-ready entry + automatic online sync (local backup included)',
+        tabForm: '📝 Inspection Form',
+        tabDashboard: '📊 Logs Dashboard & Reports',
+        sec0Title: '0. Staff Profile on This Device (BYOD)',
+        sec1Title: '1. Shift, Station & Patrol Info',
+        sec2Title: '2. Product Info / Barcode',
+        sec3Title: '3. Individual Score & Dummy Test by Patrol',
+        sec4Title: '4. Station Checklist & Photo Evidence',
+        sec5Title: '5. Round / Shift Summary',
+        btnApplyProfile: '⚡ Fill My Name into #1',
+        btnExportJson: '📤 Export My Data (JSON)',
+        btnReset: 'Reset Form',
+        btnSave: '💾 Save Inspection',
+        kpiTotalLabel: 'Total Records',
+        dashStationTitle: 'Station Breakdown',
+        btnExportCsv: '📥 Export CSV',
+        btnCopyCsv: '📋 Copy CSV (for WeChat)',
+        btnPrint: '🖨️ Print / Save PDF Report',
+        btnCopyJson: '📋 Copy JSON (for WeChat)',
+        btnClear: 'Clear History',
+        dashSummaryTitle: 'Saved Shift / Round Summaries',
+        btnCopySummary: '📋 Copy Chat Summary',
+        dashLogsTitle: 'Patrol & Individual Evaluation Logs',
+        connOnline: 'Connected',
+        connOffline: 'Not Connected',
+        connChecking: 'Checking connection...',
+        connCheckingShort: 'Checking...',
+        pendingQueue: 'Queued'
+      },
+      zh: {
+        appTitle: 'PQC 在线巡检表',
+        appSubtitle: '支持手机填写 + 自动在线同步（本地自动备份）',
+        tabForm: '📝 巡检记录表',
+        tabDashboard: '📊 数据看板与报表',
+        sec0Title: '0. 本机员工信息 (BYOD)',
+        sec1Title: '1. 班次、工位与巡检员信息',
+        sec2Title: '2. 产品信息 / 条码',
+        sec3Title: '3. 个人评分与假件 (Dummy) 测试',
+        sec4Title: '4. 工位检查项与照片证据',
+        sec5Title: '5. 时段 / 班次总结 (Summary)',
+        btnApplyProfile: '⚡ 填入我的姓名到 #1',
+        btnExportJson: '📤 导出我的数据 (JSON)',
+        btnReset: '清空表单',
+        btnSave: '💾 保存记录',
+        kpiTotalLabel: '总记录数',
+        dashStationTitle: '各工位汇总',
+        btnExportCsv: '📥 导出 CSV',
+        btnCopyCsv: '📋 复制 CSV (发到微信)',
+        btnPrint: '🖨️ 打印 / 保存 PDF 报告',
+        btnCopyJson: '📋 复制 JSON (发到微信)',
+        btnClear: '清空历史',
+        dashSummaryTitle: '已保存的班次 / 时段总结',
+        btnCopySummary: '📋 复制聊天汇总文本',
+        dashLogsTitle: '巡检与个人评估记录',
+        connOnline: '已连接',
+        connOffline: '未连接',
+        connChecking: '正在检查连接...',
+        connCheckingShort: '检查中...',
+        pendingQueue: '待发送'
+      }
+    };
+
+    let currentLang = 'th';
+    try {
+      const savedLang = localStorage.getItem(LANG_KEY);
+      if (savedLang && I18N[savedLang]) currentLang = savedLang;
+    } catch (e) {}
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.th && I18N.th[key]) || key;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      const sel = document.getElementById('langSelect');
+      if (sel) sel.value = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      document.querySelectorAll('[data-i18n-prefix]').forEach(el => {
+        const key = el.getAttribute('data-i18n-prefix');
+        const firstText = el.childNodes[0];
+        if (firstText && firstText.nodeType === Node.TEXT_NODE) {
+          firstText.nodeValue = t(key) + ' ';
+        }
+      });
+
+      if (typeof setConnectionUI === 'function') {
+        setConnectionUI(typeof isOnlineConnected !== 'undefined' ? isOnlineConnected : null);
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyTranslations();
+    }
+
     const PATROL_MAP = {
       'B line|A shift': {
         'Door line': '21709161 น.ส.ปริศนา อดทน',
@@ -775,26 +923,26 @@
         if (card) card.style.borderLeftColor = '#15803d';
         if (dot) dot.style.background = '#16a34a';
         if (txt) {
-          txt.textContent = 'เชื่อมต่อแล้ว';
+          txt.textContent = t('connOnline');
           txt.style.color = '#15803d';
         }
-        if (badge) badge.textContent = q.length > 0 ? `เชื่อมต่อแล้ว (ค้างส่ง ${q.length})` : 'เชื่อมต่อแล้ว';
+        if (badge) badge.textContent = q.length > 0 ? `${t('connOnline')} (${t('pendingQueue')} ${q.length})` : t('connOnline');
       } else if (connected === false) {
         if (card) card.style.borderLeftColor = '#b91c1c';
         if (dot) dot.style.background = '#dc2626';
         if (txt) {
-          txt.textContent = 'ไม่ได้เชื่อมต่อ';
+          txt.textContent = t('connOffline');
           txt.style.color = '#b91c1c';
         }
-        if (badge) badge.textContent = q.length > 0 ? `ไม่ได้เชื่อมต่อ (ค้างส่ง ${q.length})` : 'ไม่ได้เชื่อมต่อ';
+        if (badge) badge.textContent = q.length > 0 ? `${t('connOffline')} (${t('pendingQueue')} ${q.length})` : t('connOffline');
       } else {
         if (card) card.style.borderLeftColor = '#64748b';
         if (dot) dot.style.background = '#94a3b8';
         if (txt) {
-          txt.textContent = 'กำลังตรวจสอบการเชื่อมต่อ...';
+          txt.textContent = t('connChecking');
           txt.style.color = '#334155';
         }
-        if (badge) badge.textContent = 'กำลังตรวจสอบ...';
+        if (badge) badge.textContent = t('connCheckingShort');
       }
     }
 
@@ -1252,6 +1400,7 @@ function jsonResponse_(obj) {
         const wb = document.getElementById('wechatBanner');
         if (wb) wb.classList.remove('hidden');
       }
+      applyTranslations();
       hydrateOnlineConfigUI();
       onContextChange();
       renderLogs();
