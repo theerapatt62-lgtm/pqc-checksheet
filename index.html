@@ -2,1111 +2,1938 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PQC Patrol Inspection Check Sheet (A & B Line)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PQC Patrol" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1e40af" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>PQC Online Check Sheet — Patrol & Dummy (A line & B line)</title>
   <style>
     :root {
-      --bg: #f4f6f8;
+      --primary: #1e40af;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --warning: #b45309;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --primary: #1f3a5f;
-      --primary-hover: #162a45;
-      --text: #1e293b;
-      --muted: #64748b;
       --border: #cbd5e1;
-      --ok: #15803d;
-      --ok-bg: #dcfce7;
-      --ng: #b91c1c;
-      --ng-bg: #fee2e2;
-      --na: #475569;
-      --na-bg: #e2e8f0;
-      --accent: #0f766e;
-      --radius: 10px;
+      --text: #0f172a;
+      --muted: #64748b;
     }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.45;
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); -webkit-text-size-adjust: 100%; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { background: var(--primary); color: #fff; padding: 16px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    header h1 { margin: 0; font-size: 20px; }
+    .badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn { padding: 10px 18px; border: 1px solid var(--border); background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 16px; background-color: #fff; color: var(--text); }
+    select { -webkit-appearance: menulist; appearance: menulist; min-height: 44px; cursor: pointer; touch-action: manipulation; }
+    .btn { padding: 9px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .new-badge { display: inline-block; background: #fee2e2; color: #b91c1c; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; margin-left: 4px; }
+    .operator-card { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #1e40af; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .operator-card.dummy-ng { background: #fef2f2; border-left-color: #b91c1c; }
+    .op-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: #1e3a8a; }
+    .op-grid-top { display: grid; grid-template-columns: 220px 115px 1fr 155px 105px; gap: 8px; align-items: end; margin-bottom: 8px; }
+    .dummy-section { border-top: 1px dashed #cbd5e1; margin-top: 8px; padding-top: 8px; }
+    .dummy-row { display: grid; grid-template-columns: 195px 160px 100px 140px 1fr auto; gap: 8px; align-items: end; background: #fffbeb; padding: 8px; border-radius: 6px; margin-bottom: 6px; border: 1px solid #fde68a; }
+    .dummy-row.dummy-ng { background: #fef2f2; border-color: #fca5a5; }
+    .dummy-row.dummy-not-tested { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 6px; }
+    .score-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #dbeafe; color: #1e40af; margin-left: 6px; }
+    .score-pill.low { background: #fee2e2; color: #b91c1c; }
+    .score-pill.mid { background: #fef3c7; color: #b45309; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .kpi .num { font-size: 24px; font-weight: 700; color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid #e2e8f0; padding: 7px; text-align: left; vertical-align: middle; }
+    th { background: #f1f5f9; }
+    tr.ng-row { background: #fef2f2; }
+    .hidden { display: none !important; }
+    .check-item { display: grid; grid-template-columns: 1fr 100px 130px 160px; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+    .photo-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .photo-btn { display: inline-flex; align-items: center; gap: 4px; background: #eff6ff; color: #1e40af; border: 1px dashed #3b82f6; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .photo-btn input[type="file"] { display: none; }
+    .thumb { width: 42px; height: 42px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; cursor: pointer; }
+    .thumb-wrap { position: relative; display: inline-block; }
+    .thumb-del { position: absolute; top: -6px; right: -6px; background: #b91c1c; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; line-height: 18px; text-align: center; cursor: pointer; padding: 0; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; margin-bottom: 10px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.8); display: flex; justify-content: center; align-items: center; z-index: 999; padding: 20px; }
+    .modal-bg img { max-width: 92vw; max-height: 85vh; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); background: #fff; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; margin-bottom: 12px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .filter-bar > div { min-width: 150px; flex: 1; }
+    @media print {
+      .tabs, .filter-bar, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
     }
-
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    @media (max-width: 820px) {
+      .op-grid-top, .dummy-row, .check-item { grid-template-columns: 1fr; }
     }
-
-    .header-row {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-    }
-
-    header .subtitle {
-      font-size: 12px;
-      opacity: 0.85;
-      margin-top: 2px;
-    }
-
-    .badge-doc {
-      background: rgba(255,255,255,0.18);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 14px auto 96px;
-      padding: 0 12px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 6px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      color: var(--text);
-      background: #fff;
-      font-family: inherit;
-    }
-
-    .field textarea {
-      resize: vertical;
-      min-height: 76px;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2px rgba(31,58,95,0.15);
-    }
-
-    .dummy-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .dummy-row {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: #f8fafc;
-    }
-
-    .dummy-row-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .dummy-fields {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 8px;
-      align-items: start;
-    }
-
-    .dummy-photo-box {
-      margin-top: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .photo-preview {
-      width: 72px;
-      height: 72px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: none;
-    }
-
-    .photo-preview.has-img {
-      display: block;
-    }
-
-    .btn-mini {
-      background: #fff;
-      color: var(--ng);
-      border: 1px solid #fca5a5;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    @media (max-width: 680px) {
-      .dummy-fields {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 6px 0 0 0;
-    }
-
-    .check-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #fcfdfe;
-    }
-
-    .check-item.is-new {
-      border-left: 4px solid var(--accent);
-      background: #f0fdfa;
-    }
-
-    .check-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .check-name {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text);
-    }
-
-    .check-id {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: #e2e8f0;
-      padding: 2px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-    }
-
-    .tag-new {
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      background: var(--accent);
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .check-std {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .check-controls {
-      display: grid;
-      grid-template-columns: 1.2fr auto 1.2fr;
-      gap: 8px;
-      align-items: center;
-    }
-
-    @media (max-width: 680px) {
-      .check-controls {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 6px;
-    }
-
-    .res-btn {
-      flex: 1;
-      min-width: 56px;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .res-btn.active-ok {
-      background: var(--ok-bg);
-      color: var(--ok);
-      border-color: var(--ok);
-    }
-
-    .res-btn.active-ng {
-      background: var(--ng-bg);
-      color: var(--ng);
-      border-color: var(--ng);
-    }
-
-    .res-btn.active-na {
-      background: var(--na-bg);
-      color: var(--na);
-      border-color: var(--na);
-    }
-
-    .check-controls input {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 13.5px;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 10px;
-      text-align: center;
-      background: #f8fafc;
-    }
-
-    .stat-box.ng-box {
-      background: var(--ng-bg);
-      border-color: #fca5a5;
-      color: var(--ng);
-    }
-
-    .stat-num {
-      font-size: 20px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .stat-box.ng-box .stat-label {
-      color: var(--ng);
-      font-weight: 600;
-    }
-
-    .settings-toggle {
-      font-size: 12px;
-      color: var(--primary);
-      background: none;
-      border: none;
-      cursor: pointer;
-      text-decoration: underline;
-      padding: 0;
-    }
-
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid #cbd5e1;
-      padding: 10px 16px;
-      z-index: 20;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-    }
-
-    .bottom-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .btn-submit {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 11px 22px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      min-width: 180px;
-    }
-
-    .btn-submit:hover { background: var(--primary-hover); }
-    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    #statusBox {
-      display: none;
-      padding: 11px 14px;
-      border-radius: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    #statusBox.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
-    #statusBox.err { display: block; background: var(--ng-bg); color: var(--ng); border: 1px solid #fca5a5; }
-    #statusBox.info { display: block; background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>PQC Online Check Sheet (แบบเช็กชีตออนไลน์)</h1>
+        <small>กรอกผ่านมือถือได้ทันที + ซิงก์ข้อมูลออนไลน์อัตโนมัติ (สำรองข้อมูลในเครื่อง)</small>
+      </div>
+      <span class="badge" id="syncStatusBadge">Offline / Local Ready</span>
+    </header>
 
-<header>
-  <div class="header-row">
-    <div>
-      <h1>PQC Patrol Inspection Check Sheet</h1>
-      <div class="subtitle">บันทึกชื่อ &amp; การตรวจสอบ (A line / B line) • Dummy 2–5 ชื่อ + รูป + สรุปปัญหา</div>
+    <div id="wechatBanner" class="hidden no-print" style="background:#fef3c7; border:1px solid #f59e0b; border-left:5px solid #d97706; border-radius:10px; padding:12px 14px; margin-bottom:14px; font-size:13px; color:#78350f;">
+      <strong>⚠️ เปิดจากในแอป WeChat:</strong> เบราว์เซอร์ใน WeChat อาจจำกัดการบันทึกไฟล์ CSV และการจดจำข้อมูลถาวร 
+      <br/>• <b>วิธีใช้เต็มรูปแบบ:</b> แตะปุ่มจุด 3 จุด <b>(...)</b> มุมขวาบน → เลือก <b>"Open in Safari"</b> (iPhone) หรือ <b>"Open in Browser / Chrome"</b> (Android)
+      <br/>• <b>หากยังอยู่ใน WeChat:</b> สามารถกรอกข้อมูล ถ่ายรูป และกด <b>คัดลอกข้อความ CSV / Summary</b> ไปวางในแชต WeChat ได้ทันที
     </div>
-    <div class="badge-doc" id="docBadge">PQC-PI-B-001</div>
+
+    <div class="tabs no-print">
+      <button class="tab-btn active" onclick="switchTab('form')">📝 บันทึกการตรวจ (Inspection Form)</button>
+      <button class="tab-btn" onclick="switchTab('dashboard')">📊 Logs Dashboard &amp; ดึง Report</button>
+    </div>
+
+    <!-- FORM TAB -->
+    <div id="tab-form">
+      <div class="card" id="connStatusCard" style="border-left:5px solid #64748b; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px;">
+          <span id="connStatusDot" style="display:inline-block; width:12px; height:12px; border-radius:50%; background:#94a3b8;"></span>
+          <span id="connStatusText" style="color:#334155;">กำลังตรวจสอบการเชื่อมต่อ...</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btnFlushQueue" class="btn btn-success btn-sm hidden" onclick="flushSyncQueue()">☁️ ส่งคิวที่ค้าง (<span id="queueCount">0</span>)</button>
+          <span id="onlineConfigMsg" style="font-size:12px; color:#64748b;"></span>
+        </div>
+        <input type="hidden" id="cfgWebhookUrl" />
+      </div>
+      <div class="card" style="border-left:5px solid #15803d;">
+        <h2>0. โปรไฟล์พนักงานบนมือถือเครื่องนี้ (Staff Self-Entry / BYOD)</h2>
+        <p class="hint">จำรหัส/ชื่อพนักงานและจุดประจำของเครื่องนี้ไว้ — เวลาเปิดครั้งถัดไปไม่ต้องกรอกซ้ำ และส่งออกแพ็กเกจ (JSON) ให้หัวหน้ารวมข้อมูลได้</p>
+        <div class="grid">
+          <div><label>รหัสพนักงาน (Emp ID)</label><input type="text" id="profEmpId" placeholder="เช่น 260842" onchange="saveStaffProfile()" /></div>
+          <div><label>ชื่อ-นามสกุล พนักงาน</label><input type="text" id="profEmpName" placeholder="เช่น นายปุณณวันต์ หวนโคกสูง" onchange="saveStaffProfile()" /></div>
+          <div><label>วันที่เริ่มจุดงาน (เช็ค 21 วัน)</label><input type="date" id="profStartDate" onchange="saveStaffProfile()" /></div>
+          <div style="display:flex; align-items:end; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-success" onclick="applyProfileToStation()">⚡ ใส่ชื่อฉันลงช่อง #1</button>
+            <button type="button" class="btn btn-outline" onclick="exportStaffPackage()">📤 ส่งออกข้อมูลฉัน (JSON)</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>1. ข้อมูลกะ สถานี และผู้ตรวจสอบ (Patrol)</h2>
+        <div class="grid">
+          <div><label>วันที่ตรวจ</label><input type="date" id="inpDate" onchange="onContextChange()" /></div>
+          <div><label>เวลา</label><input type="time" id="inpTime" /></div>
+          <div>
+            <label>รอบตรวจ Patrol (ทุกๆ 2 ชม.)</label>
+            <select id="inpRound" onchange="onRoundChange()">
+              <option value="20:00-22:00">20:00-22:00 (Night Shift - รอบที่ 1)</option>
+              <option value="22:10-00:10">22:10-00:10 (Night Shift - รอบที่ 2)</option>
+              <option value="01:00-03:00">01:00-03:00 (Night Shift - รอบที่ 3)</option>
+              <option value="03:10-05:10">03:10-05:10 (Night Shift - รอบที่ 4)</option>
+              <option value="05:30-08:00">05:30-08:00 (Night Shift - รอบที่ 5)</option>
+              <option value="08:00-10:00">08:00-10:00 (Day Shift - รอบที่ 1)</option>
+              <option value="10:10-12:10">10:10-12:10 (Day Shift - รอบที่ 2)</option>
+              <option value="13:00-15:00">13:00-15:00 (Day Shift - รอบที่ 3)</option>
+              <option value="15:10-17:10">15:10-17:10 (Day Shift - รอบที่ 4)</option>
+              <option value="17:30-20:00">17:30-20:00 (Day Shift - รอบที่ 5)</option>
+            </select>
+          </div>
+          <div>
+            <label>Line</label>
+            <select id="inpLine" onchange="onContextChange()">
+              <option value="B line">B line</option>
+              <option value="A line">A line</option>
+            </select>
+          </div>
+          <div>
+            <label>Shift</label>
+            <select id="inpShift" onchange="onContextChange()">
+              <option value="A shift">A shift</option>
+              <option value="B shift">B shift</option>
+            </select>
+          </div>
+          <div><label>Station (สถานีตรวจ)</label><select id="inpStation" onchange="onContextChange()">
+              <option value="Door line">Door line</option>
+              <option value="Pre cabinet (U-point)">Pre cabinet (U-point)</option>
+              <option value="Final (A-point)">Final (A-point)</option>
+              <option value="Test room">Test room</option>
+              <option value="Long term">Long term</option>
+              <option value="Packing (C-point)">Packing (C-point)</option>
+            </select></div>
+          <div>
+            <label>เงื่อนไขการตรวจ</label>
+            <select id="inpCondition">
+              <option value="Patrol">Patrol (ตรวจประจำรอบ)</option>
+              <option value="First Sample">First Sample (ชิ้นแรก)</option>
+            </select>
+          </div>
+          <div><label>ผู้ตรวจสอบ (Patrol ประจำจุด - แก้ไขได้)</label><input type="text" id="inpPatrol" style="background:#f8fafc; font-weight:600;" /></div>
+          <div><label>รหัสเอกสาร (Doc No.)</label><input type="text" id="inpDocNo" readonly style="background:#f8fafc;" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. ข้อมูลผลิตภัณฑ์ (Product / Barcode)</h2>
+        <div class="grid">
+          <div>
+            <label>Barcode / Serial No.</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="inpBarcode" placeholder="สแกนหรือกรอก Serial" />
+              <button class="btn btn-outline" type="button" onclick="simulateScan()">📷</button>
+            </div>
+          </div>
+          <div>
+            <label>Model (รุ่น)</label>
+            <select id="inpModel" onchange="toggleCustom('inpModel','customModelWrap')">
+              <option value="FRTE1936">FRTE1936</option>
+              <option value="OTHER">อื่นๆ (ระบุเอง)</option>
+            </select>
+            <div id="customModelWrap" class="hidden" style="margin-top:6px;">
+              <input type="text" id="inpModelCustom" placeholder="ระบุ Model" />
+            </div>
+          </div>
+          <div>
+            <label>Customer (ลูกค้า)</label>
+            <select id="inpCustomer" onchange="toggleCustom('inpCustomer','customCustWrap')">
+              <option value="ไม่มี">ไม่มี</option>
+              <option value="OTHER">อื่นๆ (ระบุเอง)</option>
+            </select>
+            <div id="customCustWrap" class="hidden" style="margin-top:6px;">
+              <input type="text" id="inpCustomerCustom" placeholder="ระบุ Customer" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. ประเมินคะแนน &amp; ทดสอบ Dummy รายบุคคลโดย Patrol <span id="headcountBadge" style="font-size:12px; color:#64748b;"></span></h2>
+        <p class="hint">ดึงรายชื่อเริ่มต้นอัตโนมัติ แก้ไข/เปลี่ยนคนได้ทุกช่อง — <b>🧪 Dummy Test สามารถบันทึกได้เพียงวันละ 1 ครั้งต่อคน</b> (Patrol Check บันทึกได้ทุกๆ 2 ชั่วโมงตามรอบ)</p>
+        <div id="operatorsContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2>4. รายการตรวจสอบประจำสถานี (Checklist &amp; รูปถ่ายหลักฐาน)</h2>
+        <p class="hint">ถ่ายรูปหรืออัปโหลดรูปภาพประกอบได้ทุกหัวข้อการตรวจ (ย่อขนาดอัตโนมัติก่อนบันทึกในเครื่อง)</p>
+        <div id="checklistContainer"></div>
+        <div style="margin-top:12px;">
+          <label>หมายเหตุ / ปัญหาใหม่ (New Issue - Pending Review)</label>
+          <textarea id="inpRemark" rows="2" placeholder="ระบุรายละเอียดเพิ่มเติมหรือปัญหาใหม่ที่พบ..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>5. สรุปผลการตรวจประจำรอบ / ประจำกะ (Summary)</h2>
+        <p class="hint">สามารถพิมพ์หรือวางชุดข้อความสรุป (Summary Problem) ได้ทั้งก้อนโดยตรง เช่น ก๊อปปี้จากแชตมาวางในช่องเดียวได้เลย</p>
+        <div class="grid" style="margin-bottom:10px;">
+          <div>
+            <label>สถานะภาพรวม (Overall Status)</label>
+            <select id="inpSummaryStatus">
+              <option value="Normal (ปกติ)">Normal (ปกติ)</option>
+              <option value="Warning (เฝ้าระวัง)">Warning (เฝ้าระวัง)</option>
+              <option value="Action Required (ต้องแก้ไข)">Action Required (ต้องแก้ไข)</option>
+            </select>
+          </div>
+          <div style="grid-column: span 2;">
+            <label>รายชื่อผู้รับรายงาน (Tags สำหรับส่งแชต - ไม่บังคับ)</label>
+            <input type="text" id="inpSummaryTags" value="ตัวอย่าง:@Hess 张韶升 @迟忠奎 Kent @QR-PQC_SAIMAI K. @NAM(PQC)A.shift .水儿 🌻 @PQC Tho ' Neung (A shift) @陈知玟_gungging🐣 @ER-phanthakan🌙 @MR-benz -U-point" />
+          </div>
+        </div>
+        <div>
+          <label>ชุดข้อความสรุป (วางข้อความรายงานทั้งก้อนได้ที่นี่)</label>
+          <textarea id="inpSummary" rows="8" placeholder="ตัวอย่าง:&#10;U-point A line&#10;Night shift&#10;Date: 18/12/2026&#10;&#10;Summary Problem&#10;Time 20:00-22:00&#10;1. 512 f inner Deform 7&#10;2. 512 front Upper gap 6&#10;3. 512 ท่อ Aim URT leak 5"></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-bottom:24px;" class="no-print">
+        <button class="btn btn-outline" type="button" onclick="resetForm()">ล้างฟอร์ม</button>
+        <button class="btn btn-primary" type="button" onclick="saveRecord()">💾 บันทึกการตรวจ (ในเครื่อง)</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <div id="tab-dashboard" class="hidden">
+      <div class="filter-bar">
+        <div>
+          <label>กรอง Line</label>
+          <select id="fltLine" onchange="renderLogs()">
+            <option value="">ทั้งหมด</option>
+            <option value="B line">B line</option>
+            <option value="A line">A line</option>
+          </select>
+        </div>
+        <div>
+          <label>กรอง Shift</label>
+          <select id="fltShift" onchange="renderLogs()">
+            <option value="">ทั้งหมด</option>
+            <option value="A shift">A shift</option>
+            <option value="B shift">B shift</option>
+          </select>
+        </div>
+        <div>
+          <label>กรอง Station</label>
+          <select id="fltStation" onchange="renderLogs()">
+            <option value="">ทั้งหมด</option>
+            <option value="Door line">Door line</option>
+            <option value="Pre cabinet (U-point)">Pre cabinet (U-point)</option>
+            <option value="Final (A-point)">Final (A-point)</option>
+            <option value="Test room">Test room</option>
+            <option value="Long term">Long term</option>
+            <option value="Packing (C-point)">Packing (C-point)</option>
+          </select>
+        </div>
+        <div>
+          <label>กรองสถานะ</label>
+          <select id="fltStatus" onchange="renderLogs()">
+            <option value="">ทั้งหมด</option>
+            <option value="Pending Review">Pending Review</option>
+            <option value="Approved">Approved</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="num" id="kpiTotal">0</div><div>รายการทั้งหมด</div></div>
+        <div class="kpi"><div class="num" id="kpiOK" style="color:var(--success)">0</div><div>Checklist OK</div></div>
+        <div class="kpi"><div class="num" id="kpiNG" style="color:var(--danger)">0</div><div>Checklist NG</div></div>
+        <div class="kpi"><div class="num" id="kpiDummyNG" style="color:var(--warning)">0</div><div>Dummy NG (รายคน)</div></div>
+        <div class="kpi"><div class="num" id="kpiPending" style="color:var(--danger)">0</div><div>Pending Review</div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">สรุปรายสถานี (Station Breakdown)</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-success" onclick="exportCSV()">📥 Export CSV</button>
+            <button class="btn btn-primary" onclick="copyCSVForWeChat()">📋 คัดลอก CSV (วางใน WeChat)</button>
+            <button class="btn btn-warning" onclick="window.print()">🖨️ พิมพ์ / Save PDF Report</button>
+            <label class="btn btn-outline" style="margin:0; cursor:pointer;">📥 นำเข้าไฟล์พนักงาน (JSON)<input type="file" accept=".json,application/json" style="display:none;" onchange="importStaffPackage(this)" /></label>
+            <button class="btn btn-outline" onclick="copyStaffPackageJSON()">📋 คัดลอก JSON (ส่ง WeChat)</button>
+            <button class="btn btn-danger" onclick="clearLogs()">ล้างประวัติ</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto; margin-bottom:16px;">
+          <table>
+            <thead>
+              <tr><th>Station</th><th>รวม (แถว)</th><th>OK</th><th>NG</th><th>Pending Review</th><th>มีรูปภาพ</th></tr>
+            </thead>
+            <tbody id="stationSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">สรุปผลการตรวจที่บันทึกไว้ (Shift / Round Summaries)</h2>
+          <button class="btn btn-primary btn-sm" onclick="copyFormattedSummary()">📋 คัดลอกรายงานรูปแบบแชต (Summary Problem)</button>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label>ตัวอย่างข้อความรายงานพร้อมส่ง (ดึงตาม Filter Line / Shift / Station ด้านบน)</label>
+          <textarea id="summaryCopyBox" rows="12" readonly style="background:#f8fafc; font-family: monospace; font-size:12px;"></textarea>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>วันที่/รอบ</th><th>Line/Shift</th><th>Station</th><th>Patrol</th><th>สถานะภาพรวม</th><th>รายการปัญหา Top 5</th></tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ประวัติการตรวจ (Patrol &amp; Individual Evaluation Logs)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Log_ID</th><th>วันที่/รอบ</th><th>Line/Shift</th><th>Station</th>
+                <th>Patrol</th><th>พนักงานประจำจุด</th><th>คะแนน</th><th>Dummy</th><th>หัวข้อตรวจ</th><th>ผล</th><th>รูปภาพ</th><th>หมายเหตุ</th><th>สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
-</header>
 
-<main>
-  <div id="statusBox"></div>
-
-  <!-- 1. Header Info -->
-  <section class="card">
-    <h2 class="card-title">
-      <span>1. ข้อมูลรอบการตรวจ</span>
-      <button type="button" class="settings-toggle" id="toggleSettingsBtn">ตั้งค่า Webhook URL</button>
-    </h2>
-
-    <div id="settingsPanel" style="display:none; margin-bottom:12px; padding:10px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px;">
-      <div class="field">
-        <label for="webhookUrl">Google Apps Script Web App URL (/exec)</label>
-        <input type="url" id="webhookUrl" value="https://script.google.com/macros/s/AKfycbzINhQ_7bze1TB80p-gl0g3WNrG8uveuoYX5Gq9am8DPS8hEZVXtODFvlDHLajTv06G/exec" />
-      </div>
-      <p class="hint">URL ปลายทางถูกตั้งค่าเริ่มต้นเรียบร้อยแล้ว สามารถแก้ไขได้ที่นี่หากมีการ Deploy ลิงก์ใหม่</p>
-    </div>
-
-    <div class="grid">
-      <div class="field">
-        <label for="inpDate">วันที่ (Date)</label>
-        <input type="date" id="inpDate" />
-      </div>
-      <div class="field">
-        <label for="inpTime">เวลา (Time)</label>
-        <input type="time" id="inpTime" />
-      </div>
-      <div class="field">
-        <label for="inpRound">รอบตรวจ (ทุก 2 ชม.)</label>
-        <select id="inpRound">
-          <option value="08:00">08:00</option>
-          <option value="10:00">10:00</option>
-          <option value="12:00">12:00</option>
-          <option value="14:00">14:00</option>
-          <option value="16:00">16:00</option>
-          <option value="18:00">18:00</option>
-          <option value="20:00">20:00</option>
-          <option value="22:00">22:00</option>
-          <option value="00:00">00:00</option>
-          <option value="02:00">02:00</option>
-          <option value="04:00">04:00</option>
-          <option value="06:00">06:00</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="inpLine">Line</label>
-        <select id="inpLine">
-          <option value="A line">A line</option>
-          <option value="B line" selected>B line</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="inpShift">Shift</label>
-        <select id="inpShift">
-          <option value="A shift">A shift</option>
-          <option value="B shift">B shift</option>
-          <option value="Night shift">Night shift</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="inpStation">จุดตรวจ (Station)</label>
-        <select id="inpStation">
-          <option value="Pre cabinet (U-point)" selected>Pre cabinet (U-point)</option>
-          <option value="Door line">Door line</option>
-          <option value="Final (A-point)">Final (A-point)</option>
-          <option value="Test room">Test room</option>
-          <option value="Long term">Long term</option>
-          <option value="Packing (C-point)">Packing (C-point)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="inpPatrol">ผู้ตรวจสอบ (Patrol)</label>
-        <input type="text" id="inpPatrol" placeholder="เช่น EMP001 ชื่อผู้ตรวจ" />
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Dummy Names (2-5) + Test Detail + Photo -->
-  <section class="card">
-    <h2 class="card-title">
-      <span>2. รายชื่อ Dummy (2–5 ชื่อ) + รายละเอียดการทดสอบ + รูปภาพ</span>
-      <span id="dummyCountBadge" style="font-size:12px; color:#64748b;">0 / 5 ชื่อ</span>
-    </h2>
-
-    <div class="dummy-list" id="dummyListContainer"></div>
-    <p class="hint">กรอกอย่างน้อย 2 ชื่อ (สูงสุด 5 ชื่อ) สามารถระบุรายละเอียดการทดสอบและแนบรูปภาพ (บีบอัดอัตโนมัติให้เหมาะกับการส่งผ่าน Webhook) ของแต่ละคนได้</p>
-  </section>
-
-  <!-- 3. Inspection Checklist -->
-  <section class="card">
-    <h2 class="card-title">
-      <span id="checklistTitle">3. รายการตรวจสอบ — Pre cabinet (U-point)</span>
-      <span id="selectedCountBadge" style="font-size:12px; color:#64748b;">กรอกแล้ว 0 รายการ</span>
-    </h2>
-    <div id="checklistContainer"></div>
-  </section>
-
-  <!-- 4. Problem & Issue Summary -->
-  <section class="card">
-    <h2 class="card-title">
-      <span>4. Summary Problem (ช่องรวมข้อความเดียว)</span>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn-mini" id="insertTemplateBtn" style="color:var(--accent); border-color:var(--accent);">วางโครงสร้างเทมเพลต</button>
-        <button type="button" class="btn-mini" id="copySummaryBtn" style="color:var(--primary); border-color:var(--primary);">คัดลอกข้อความสรุป</button>
-      </div>
-    </h2>
-
-    <div class="field">
-      <label for="inpProblemNotes">พิมพ์หรือวางสรุปปัญหาทั้งหมดในช่องเดียว</label>
-      <textarea id="inpProblemNotes" style="min-height:300px; font-family:monospace; font-size:13.5px; line-height:1.55;" placeholder="Summary problem Long term
-B line A shift night
-19/12/2026
-Summary Problem
-
-Time  20:00-22:00
-1.560,750 plastic remains 9
-2.560,750 gasket gap 4
-..."></textarea>
-    </div>
-
-    <div class="field" style="margin-top:10px;">
-      <label for="inpIssueCount">ผลรวมจำนวนปัญหา (นับรวมตัวเลขท้ายบรรทัดอัตโนมัติ แก้ไขเองได้)</label>
-      <input type="number" id="inpIssueCount" min="0" value="0" />
-    </div>
-  </section>
-</main>
-
-<div class="bottom-bar">
-  <div class="bottom-inner">
-    <button type="button" class="btn-secondary" id="clearResultsBtn">ล้างผลการตรวจ</button>
-    <button type="button" class="btn-submit" id="submitBtn">บันทึกและส่งข้อมูล</button>
+  <!-- Image Preview Modal -->
+  <div id="imgModal" class="modal-bg hidden" onclick="this.classList.add('hidden')">
+    <img id="imgModalSrc" src="" alt="preview" />
   </div>
-</div>
 
-<script>
-  const STATION_CONFIG = {
-    'Pre cabinet (U-point)': {
-      sheetName: 'U_point',
-      docNo: 'PQC-PI-B-001',
-      items: [
-        { id: 'CHK-001', name: 'Inner liner AS (Deformation / รูเจาะ)', std: 'ไม่เสียรูป รูเจาะครบถ้วนตาม Spec' },
-        { id: 'CHK-002', name: 'Wiring -V as / AIM', std: 'เดินสายไฟถูกต้อง แน่นหนา ไม่ตึงรั้ง' },
-        { id: 'CHK-003', name: 'Soft tape / KAT tape / AL tape', std: 'ติดเทปครบถ้วนตามตำแหน่ง ไม่หลุดร่อน' },
-        { id: 'CHK-004', name: 'Side plate Appearance (Dent / Scratch)', std: 'ไม่มีรอยบุบ รอยขีดข่วน' },
-        { id: 'CHK-005', name: 'Side plate Gap & Reinforce plate', std: 'Gap <= 1.0 mm, ใส่ Reinforce plate ครบ' },
-        { id: 'CHK-006', name: 'Rear plate Assembly', std: 'ประกอบแนบสนิท ตรงตำแหน่ง ไม่มีช่องว่าง' },
-        { id: 'CHK-007', name: 'Front plate AS (Gap & Step)', std: 'Gap <= 1.0 mm, Step <= 0.5 mm' },
-        { id: 'CHK-008', name: 'Screw Torque (Beam / Comp / Feet)', std: 'Beam > 0.5 Nm, Comp/Feet > 2.0 Nm' },
-        { id: 'CHK-009', name: 'Before Urethen (Pipe & Drain hose)', std: 'Pipe 60-80 mm, Drain hose 7-10 mm' },
-        { id: 'CHK-010', name: 'After Urethen (Wave pipe)', std: 'Wave pipe <= 0.22 mm' },
-        {
-          id: 'CHK-011',
-          name: 'ท่อทำน้ำแข็ง (การหยอดกาวร้อน / มาร์ค / คราบภายในท่อ)',
-          std: 'หยอดกาวร้อนเรียบร้อย มาร์คครบถ้วนตรงตำแหน่ง ไม่มีคราบ/สิ่งแปลกปลอมภายในท่อ',
-          isNew: true
-        }
-      ]
-    },
-    'Door line': {
-      sheetName: 'Door_line',
-      docNo: 'PQC-PI-B-002',
-      items: [
-        { id: 'CHK-012', name: 'Door Sheet (ตัดฟิล์ม / Dent / Scratch)', std: 'ตัดฟิล์มเรียบร้อย ไม่มีรอยบุบ รอยขีดข่วน' },
-        { id: 'CHK-013', name: 'Liner Thickness', std: 'Thickness >= 0.7 mm' },
-        { id: 'CHK-014', name: 'Gasket (Appearance / จัดเก็บ / ความสะอาด)', std: 'สะอาด ไม่บิดเบี้ยว จัดเก็บตามมาตรฐาน' },
-        { id: 'CHK-015', name: 'Before Urethen (ลอกฟิล์ม / Soft / Felt tape)', std: 'ลอกฟิล์ม ติด Soft tape (รุ่นสี SS ติด Felt tape)' },
-        { id: 'CHK-016', name: 'After Urethen (URT leak / Gasket unlock)', std: 'ไม่มี URT leak, Gasket ไม่หลุดล็อก' },
-        { id: 'CHK-017', name: 'การดึง Gasket (Pull test)', std: 'ดึงแน่นไม่หลุด คืนตัวแนบสนิท' },
-        { id: 'CHK-018', name: 'First Sample Measurement', std: 'ขนาดตรง Drawing / Model Spec' }
-      ]
-    },
-    'Final (A-point)': {
-      sheetName: 'A_point',
-      docNo: 'PQC-PI-B-003',
-      items: [
-        { id: 'CHK-019', name: 'Eva leak check (Calibrate ทุก 2 ชม.)', std: 'ไม่รั่ว (Calibrate เครื่องทุก 2 ชม.)' },
-        { id: 'CHK-020', name: 'Compressor Type & Barcode', std: 'ชนิดและ Barcode ตรงตาม Model Spec' },
-        { id: 'CHK-021', name: 'Terminal Cover & Ground Wire', std: 'Torque 1.2 / 0.7 Nm' },
-        { id: 'CHK-022', name: 'PCB Box, ESD & Lokring', std: 'ระยะห่าง > 1 mm, ESD ปกติ' },
-        { id: 'CHK-023', name: 'Door parallel & Shelf gap', std: 'Door parallel < 0.5 mm, Shelf gap 7±1.5 mm' }
-      ]
-    },
-    'Test room': {
-      sheetName: 'Test_room',
-      docNo: 'PQC-PI-B-004',
-      items: [
-        { id: 'CHK-024', name: 'Evaporator & Lokring', std: 'ประกอบสมบูรณ์ ไม่รั่วซึม' },
-        { id: 'CHK-025', name: 'PCB Box & Profting / Dummy test', std: 'ผ่านการทดสอบ Profting / Dummy' },
-        { id: 'CHK-026', name: 'Cycle Exhausting & R600a', std: '< 6 Pa / < 3 Pa' },
-        { id: 'CHK-027', name: 'Charging tube & Pipe', std: 'Charging tube 0.67-0.7 mm, Pipe >= 3 mm' },
-        { id: 'CHK-028', name: 'Display AS., Sensor & Water pipe', std: 'แสดงผลปกติ สายไม่หลุด' }
-      ]
-    },
-    'Long term': {
-      sheetName: 'Long_term',
-      docNo: 'PQC-PI-B-005',
-      items: [
-        { id: 'CHK-029', name: 'Pockets & Drawers (ล้อ/น้ำมัน)', std: 'เลื่อนลื่น ไม่ติดขัด ไม่มีคราบน้ำมัน' },
-        { id: 'CHK-030', name: 'Insert Pin & Lamp cover', std: 'ติดตั้งแน่นหนา ไม่หลุด/แตกร้าว' },
-        { id: 'CHK-031', name: 'Logo (ชนิด/ระยะการติด)', std: 'ตรงรุ่น ระยะถูกต้อง ไม่เอียง' },
-        { id: 'CHK-032', name: 'Printing Part (Energy label/Booklet/Warranty)', std: 'ครบถ้วน ตรงรุ่น สะอาด' }
-      ]
-    },
-    'Packing (C-point)': {
-      sheetName: 'C_point',
-      docNo: 'PQC-PI-B-006',
-      items: [
-        { id: 'CHK-033', name: 'Carton box & Packing label', std: 'กล่องสมบูรณ์ Label ตรงรุ่น' },
-        { id: 'CHK-034', name: 'Bottom/Upper Cushion & PE bag', std: 'รองครบถ้วน ไม่ฉีกขาด' },
-        { id: 'CHK-035', name: 'PP Band', std: 'Overlap < 1.5 mm, รอยเชื่อม > 20 mm' },
-        { id: 'CHK-036', name: 'Screw Torque (Hinge / Comp)', std: 'Hinge >= 2.5/2.0 Nm, Comp >= 3.5 Nm' }
-      ]
-    }
-  };
-
-  let itemStates = {};
-  let dummyStates = Array.from({ length: 5 }, () => ({
-    name: '',
-    testDetail: '',
-    photoDataUrl: '',
-    photoName: ''
-  }));
-  let manualIssueOverride = false;
-  const TIME_SLOTS_BY_SHIFT = {
-    'Night shift': ['20:00-22:00', '22:10-00:10', '01:00-03:00', '03:00-05:10', '05:30-08:00'],
-    'A shift': ['08:00-10:00', '10:10-12:10', '13:00-15:00', '15:00-17:10', '17:30-20:00'],
-    'B shift': ['08:00-10:00', '10:10-12:10', '13:00-15:00', '15:00-17:10', '17:30-20:00']
-  };
-  let summarySlotData = {};
-
-  function getActiveTimeSlots() {
-    const shift = document.getElementById('inpShift').value;
-    return TIME_SLOTS_BY_SHIFT[shift] || TIME_SLOTS_BY_SHIFT['Night shift'];
-  }
-
-  function formatDateDDMMYYYY(isoDate) {
-    if (!isoDate) return '';
-    const p = isoDate.split('-');
-    return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : isoDate;
-  }
-
-  function renderSummarySlots(forceReplace = false) {
-    const ta = document.getElementById('inpProblemNotes');
-    if (!ta) return;
-    if (forceReplace || !ta.value.trim()) {
-      ta.value = buildSummaryText();
-    }
-    updateSummaryPreview();
-  }
-
-  function buildSummaryText() {
-    const station = document.getElementById('inpStation').value;
-    const line = document.getElementById('inpLine').value;
-    const shift = document.getElementById('inpShift').value;
-    const dateStr = formatDateDDMMYYYY(document.getElementById('inpDate').value);
-    const shiftLabel = shift === 'Night shift' ? 'A shift night' : shift;
-
-    let lines = [
-      `Summary problem ${station}`,
-      `${line} ${shiftLabel}`,
-      `${dateStr}`,
-      `Summary Problem`,
-      ``
-    ];
-
-    const slots = getActiveTimeSlots();
-    slots.forEach(slot => {
-      const arr = summarySlotData[slot] || ['', '', '', '', ''];
-      lines.push(`Time  ${slot}`);
-      for (let i = 0; i < 5; i++) {
-        const txt = (arr[i] || '').trim();
-        lines.push(`${i + 1}.${txt}`);
+  <script>
+    const PATROL_MAP = {
+      'B line|A shift': {
+        'Door line': '21709161 น.ส.ปริศนา อดทน',
+        'Pre cabinet (U-point)': '21568470 น.ส.วชิรากรณ์ เปรมชยกุล',
+        'Final (A-point)': '21709292 น.ส.เนตรชนก สุภา',
+        'Test room': '801949 นายปิยวัฒน์ ตงธิ',
+        'Long term': '801949 นายปิยวัฒน์ ตงธิ (รออัปเดตรายชื่อ)',
+        'Packing (C-point)': '21823289 น.ส.ชลิตา ไชยรา'
+      },
+      'B line|B shift': {
+        'Door line': '21783158 น.ส.สุดารัตน์ มาลาสิงห์',
+        'Pre cabinet (U-point)': '21604472 น.ส.รจนา นิยมโภค',
+        'Final (A-point)': '260513 น.ส.ปาณิศา สุขเจดามาลัย',
+        'Test room': '21783071 นายธรรมชาติ พรหมนะ',
+        'Long term': '21783071 นายธรรมชาติ พรหมนะ (รออัปเดตรายชื่อ)',
+        'Packing (C-point)': '21709288 น.ส.ณัฐกมล อ่อนอุทัย'
+      },
+      'A line|A shift': {
+        'Door line': '(ยังไม่มีระบุ Patrol แยก)',
+        'Pre cabinet (U-point)': '60011923 น.ส.กัญติยา ปิ่นเพชร',
+        'Final (A-point)': '21603632 น.ส.ปวีณา มูลแก้ว',
+        'Test room': '21709291 น.ส.กาญจนา คงคำ',
+        'Packing (C-point)': '21584594 น.ส.สุภลักษณ์ บัวแก้วเกิด'
+      },
+      'A line|B shift': {
+        'Door line': '21709167 น.ส.สุภาพร บุญสุข',
+        'Pre cabinet (U-point)': '21783159 นายเด่นดนัย จันน้ำใส',
+        'Final (A-point)': '21603667 น.ส.นัทฐา ปูนาศรี',
+        'Test room': '21334651 น.ส.แก่นจันทร์ พรำนัก',
+        'Packing (C-point)': '21783152 นายรัชวากร สมาบูรณ์'
       }
-      lines.push(``);
-    });
+    };
 
-    return lines.join('\n').trim();
-  }
+    const STAFF_DEFAULT = {
+      'B line|A shift': {
+        'Door line': [
+          {id:'260842', name:'นายปุณณวันต์ หวนโคกสูง', start:'2026-11-06'},
+          {id:'401753', name:'นายเกียรติศักดิ์ จำปาจันทร์', start:'2026-12-02'}
+        ],
+        'Pre cabinet (U-point)': [
+          {id:'801956', name:'นายเมธี ลาแสดง (Black side)', start:'2026-06-01'},
+          {id:'801962', name:'นางสาวปุญญาวีย์ ประสิทธิแพทย์ (R room)', start:'2026-06-04'}
+        ],
+        'Final (A-point)': [
+          {id:'902655', name:'นางสาววรรณนิภา โหมดนอก (R room)', start:'2026-09-09'},
+          {id:'701007', name:'นายปรัชญา อัศวปรีชากุล (F room)', start:'2026-11-11'},
+          {id:'903070', name:'นายศิริพงศ์ ห้ามไทยสงค์ (Gasket)', start:'2026-12-15'}
+        ],
+        'Test room': [
+          {id:'801949', name:'นายปิยวัฒน์ ตงธิ', start:'2026-06-01'}
+        ],
+        'Long term': [
+          {id:'700917', name:'นายสุริยา ศรีรักษา (long term)', start:'2026-10-14'},
+          {id:'401595', name:'นายอนุวัตร คงพา (long term)', start:'2026-10-28'},
+          {id:'903059', name:'นางสาวสโรชา ผิวพรรณ์ (long term)', start:'2026-12-11'}
+        ],
+        'Packing (C-point)': [
+          {id:'21488945', name:'นางสาวศิริลักษณ์ เจริญสุข (Packing)', start:'2026-05-15'},
+          {id:'260765', name:'นายธนากร วงค์พุฒ (F Room)', start:'2026-10-16'},
+          {id:'701087', name:'นางสาวอังคณา ไข่มุกข์', start:'2026-12-02'},
+          {id:'260937', name:'นายทายทัช มณีโชติ (R Room)', start:'2026-12-11'}
+        ]
+      },
+      'B line|B shift': {
+        'Door line': [
+          {id:'801964', name:'นางสาวชลธิชา ก๊กสุวรรณ์', start:'2026-06-04'},
+          {id:'401662', name:'นายรัตย์พล วัฒนสิงห์', start:'2026-11-06'}
+        ],
+        'Pre cabinet (U-point)': [
+          {id:'300486', name:'นายกฤษณะ เพ็ชรจันทร์', start:'2026-07-30'},
+          {id:'902705', name:'นายสามารถ ทนทาน', start:'2026-09-28'},
+          {id:'260855', name:'ศิวัฒน์ เนาวันนนท์', start:'2026-11-09'}
+        ],
+        'Final (A-point)': [
+          {id:'21823236', name:'นายตะวัน สมิงทัศ (R room)', start:'2026-04-27'},
+          {id:'802290', name:'นางสาวนิตยา พูลไชย', start:'2026-09-29'},
+          {id:'700940', name:'นายศรุตตา นิยมเดชา', start:'2026-10-21'},
+          {id:'401685', name:'สาธิตา ปัตทะมะ', start:'2026-11-11'}
+        ],
+        'Test room': [
+          {id:'21783071', name:'นายธรรมชาติ พรหมนะ', start:'2025-10-20'}
+        ],
+        'Long term': [
+          {id:'801782', name:'นายภควัต ชั่งถิม (Long term 1 Test room)', start:'2026-04-27'},
+          {id:'902156', name:'นางสาวละอองเดือน ผานิล (Long term 2 Test room)', start:'2026-05-13'},
+          {id:'801990', name:'นายวรรณทชัย สุโพธิ์', start:'2026-06-15'},
+          {id:'802487', name:'พรมมินทร์ จันทาลุน', start:'2026-11-25'}
+        ],
+        'Packing (C-point)': [
+          {id:'300509', name:'นายชลชาติ บัวขาว', start:'2026-08-17'},
+          {id:'902891', name:'นางสาวชลธิชา อรนนท์', start:'2026-10-30'}
+        ]
+      },
+      'A line|A shift': {
+        'Door line': [
+          {id:'400851', name:'นางสาวอนุธิดา อัญโย', start:'2026-04-06'}
+        ],
+        'Pre cabinet (U-point)': [
+          {id:'21868576', name:'นางสาวพิมพ์ชนก มาคุณตน (Front R room)', start:'2026-03-20'},
+          {id:'401227', name:'นางสาวบุญรักษา ดวงจรัสแสง (Front F room)', start:'2026-07-01'},
+          {id:'309071', name:'นายธีรภัทร นิลภา (Black Side)', start:'2026-12-15'}
+        ],
+        'Final (A-point)': [
+          {id:'21603656', name:'นางสาวพิริญา สุมมาตย์ (Front F room)', start:'2025-07-01'},
+          {id:'700818', name:'นางสาวบัณฑิตา ศรีลาชัย (Front R room)', start:'2026-09-11'},
+          {id:'802498', name:'นางสาวอลิสดา ถาวร (Gasket)', start:'2026-12-01'},
+          {id:'802500', name:'นายสายฟ้า พรหมรินทร์ (Eva Leak)', start:'2026-12-01'}
+        ],
+        'Test room': [
+          {id:'21709291', name:'น.ส.กาญจนา คงคำ', start:'2026-01-16'}
+        ],
+        'Packing (C-point)': [
+          {id:'400641', name:'นางสาวดุสิตา ปาริน (Label)', start:'2026-03-04'},
+          {id:'902617', name:'นายณัฐภัทร โลพาด (Black Side)', start:'2026-08-28'},
+          {id:'903054', name:'นางสาวญาณิศา สิงจานุสงค์ (Packing)', start:'2026-12-02'},
+          {id:'903061', name:'นางสาวภัทรลดา คำเสียง (Front R room)', start:'2026-12-11'},
+          {id:'690038', name:'นางสาวศยามล กรมทอง (Front F room)', start:'2026-12-18'}
+        ]
+      },
+      'A line|B shift': {
+        'Door line': [
+          {id:'701118', name:'นางสาวจิตติมา แสงลา', start:'2026-12-11'}
+        ],
+        'Pre cabinet (U-point)': [
+          {id:'701117', name:'นางสาวอารีรัตน์ ดีประสิทธิ์', start:'2026-12-11'}
+        ],
+        'Final (A-point)': [
+          {id:'300516', name:'นางสาวน้ำฝน จารัตน์ (Front Lower)', start:'2026-08-17'},
+          {id:'401580', name:'นางสาวขนิษฐา เค้าแก้ว (front upper)', start:'2026-10-22'},
+          {id:'260889', name:'นางสาวมนัญยา ประสมพันธ์ (gasket)', start:'2026-11-23'}
+        ],
+        'Test room': [
+          {id:'700885', name:'นายอมรเทพ ปู่พันธ์ (AIM)', start:'2026-10-09'},
+          {id:'902933', name:'นางสาวปิยดา โคกพิมพ์ (safety cold)', start:'2026-11-06'},
+          {id:'701022', name:'นางสาวชมนภัส บุญพยุง (hight leak)', start:'2026-11-11'}
+        ],
+        'Packing (C-point)': [
+          {id:'700808', name:'นางสาวปาริดา โคมบัว (Packing)', start:'2026-09-07'},
+          {id:'700862', name:'นางสาวปภัสสร คำโฮง (front Upper)', start:'2026-09-29'},
+          {id:'401657', name:'นางสาวจิรนันท์ เพียรแก้ว (Back side)', start:'2026-11-02'},
+          {id:'802549', name:'นางสาวจิดาภา บุญสม', start:'2026-12-09'},
+          {id:'802573', name:'นางสาววิภาวดี แฝงพุดชา', start:'2026-12-15'}
+        ]
+      }
+    };
 
-  function updateSummaryPreview() {
-    const ta = document.getElementById('inpProblemNotes');
-    if (!ta) return;
-    if (!manualIssueOverride) {
-      let total = 0;
-      ta.value.split(/\r?\n/).forEach(line => {
-        const trimmed = line.trim();
-        // Match lines starting with 1. - 5. that end with a number (e.g. "1.560,750 plastic remains 9")
-        if (/^\d+\./.test(trimmed)) {
-          const m = trimmed.match(/\s(\d+)$/);
-          if (m) total += Number(m[1]);
+    const DOC_MAP = {
+      'Pre cabinet (U-point)': 'PQC-PI-B-001',
+      'Door line': 'PQC-PI-B-002',
+      'Final (A-point)': 'PQC-PI-B-003',
+      'Test room': 'PQC-PI-B-004',
+      'Long term': 'PQC-PI-B-005',
+      'Packing (C-point)': 'PQC-PI-B-006'
+    };
+
+    const HEADCOUNT = {
+      'B line': { 'Door line': 2, 'Pre cabinet (U-point)': 3, 'Final (A-point)': 3, 'Test room': 2, 'Long term': 4, 'Packing (C-point)': 4 },
+      'A line': { 'Door line': 2, 'Pre cabinet (U-point)': 3, 'Final (A-point)': 3, 'Test room': 2, 'Packing (C-point)': 5 }
+    };
+
+    const CHECKLISTS = {
+      'Pre cabinet (U-point)': ['Inner liner AS (Deformation/Tape)', 'Side plate Appearance (Gap <= 1.0 mm)', 'Front/Rear plate AS (Step <= 0.5 mm)', 'Screw Torque (Beam > 0.5, Comp/Feet > 2.0 Nm)', 'Before/After Urethen (Pipe/Drain/Wave <= 0.22 mm)'],
+      'Door line': ['Door Sheet (ฟิล์ม/Dent/Scratch)', 'Liner Thickness (>= 0.7 mm)', 'Gasket Appearance & การดึง Gasket', 'Before/After Urethen (ไม่มี URT leak)', 'First Sample Measurement'],
+      'Final (A-point)': ['Eva leak check (Calibrate ทุก 2 ชม.)', 'Compressor Type & Wiring', 'Terminal Cover & Ground Wire (1.2/0.7 Nm)', 'PCB Box, ESD & Lokring (> 1 mm)', 'Door parallel (< 0.5 mm) & Shelf gap (7±1.5 mm)'],
+      'Test room': ['Evaporator & Lokring', 'PCB Box & Profting/Dummy test', 'Cycle Exhausting & R600a (< 6 Pa / < 3 Pa)', 'Charging tube (0.67-0.7 mm) & Pipe (>= 3 mm)', 'Display AS., Sensor & Water pipe'],
+      'Long term': ['Pockets & Drawers (ล้อ/น้ำมัน)', 'Insert Pin & Lamp cover', 'Logo (ชนิด/ระยะการติด)', 'Printing Part (Energy label/Booklet/Warranty)'],
+      'Packing (C-point)': ['Carton box & Packing label', 'Bottom/Upper Cushion & PE bag', 'PP Band (Overlap < 1.5 mm, รอยเชื่อม > 20 mm)', 'Screw Torque (Hinge >= 2.5/2.0, Comp >= 3.5 Nm)']
+    };
+
+    function safeLoadLogs() {
+      try { return JSON.parse(localStorage.getItem('pqc_patrol_logs_standalone') || '[]'); }
+      catch (e) { return []; }
+    }
+    function safeSaveLogs(data) {
+      try { localStorage.setItem('pqc_patrol_logs_standalone', JSON.stringify(data)); return true; }
+      catch (e) { return false; }
+    }
+    let logs = safeLoadLogs();
+    let opPhotos = {};
+    let chkPhotos = {};
+
+    function onRoundChange() {
+      const round = document.getElementById('inpRound').value;
+      if (round) {
+        const startPart = round.split('-')[0];
+        if (startPart && startPart.includes(':')) document.getElementById('inpTime').value = startPart;
+      }
+    }
+
+    function isDummyDoneToday(date, line, shift, station, empId, empName) {
+      const opKey = (empId ? empId + ' ' : '') + empName;
+      return logs.some(l =>
+        l.id.startsWith('EVA-') &&
+        l.date === date &&
+        l.line === line &&
+        l.shift === shift &&
+        l.station === station &&
+        (l.operator === opKey || (empId && l.operator.startsWith(empId + ' ')))
+      );
+    }
+
+
+    const PROFILE_KEY = 'pqc_staff_profile_byod';
+
+    function loadStaffProfile() {
+      try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); }
+      catch (e) { return {}; }
+    }
+
+    function saveStaffProfile() {
+      const p = {
+        empId: (document.getElementById('profEmpId')?.value || '').trim(),
+        empName: (document.getElementById('profEmpName')?.value || '').trim(),
+        startDate: document.getElementById('profStartDate')?.value || ''
+      };
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function hydrateStaffProfileUI() {
+      const p = loadStaffProfile();
+      if (document.getElementById('profEmpId') && p.empId) document.getElementById('profEmpId').value = p.empId;
+      if (document.getElementById('profEmpName') && p.empName) document.getElementById('profEmpName').value = p.empName;
+      if (document.getElementById('profStartDate') && p.startDate) document.getElementById('profStartDate').value = p.startDate;
+    }
+
+    function applyProfileToStation() {
+      saveStaffProfile();
+      const p = loadStaffProfile();
+      const card0 = document.getElementById('opCard_0');
+      if (!card0) return;
+      if (p.empId) card0.querySelector('.op-id').value = p.empId;
+      if (p.empName) card0.querySelector('.op-name').value = p.empName;
+      if (p.startDate) {
+        const stEl = card0.querySelector('.op-start');
+        stEl.value = p.startDate;
+        checkNewMember(stEl);
+      }
+      const line = document.getElementById('inpLine').value;
+      const shift = document.getElementById('inpShift').value;
+      const station = document.getElementById('inpStation').value;
+      const date = document.getElementById('inpDate').value;
+      updateDummyDailyLock(0, date, line, shift, station);
+      alert('ใส่ข้อมูลพนักงานลงช่อง #1 เรียบร้อยแล้วครับ');
+    }
+
+    function buildStaffPackage() {
+      const p = loadStaffProfile();
+      return {
+        app: 'PQC_Patrol_SelfEntry',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        staff: p,
+        logs: logs
+      };
+    }
+
+    function copyStaffPackageJSON() {
+      const payload = JSON.stringify(buildStaffPackage());
+      const temp = document.createElement('textarea');
+      temp.value = payload;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, 999999);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      if (ok) {
+        alert('คัดลอกแพ็กเกจ JSON เรียบร้อยแล้ว! ส่งไปวางในแชต WeChat ให้หัวหน้านำเข้าได้เลย');
+      } else if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(payload).then(() => {
+          alert('คัดลอกแพ็กเกจ JSON เรียบร้อยแล้ว!');
+        }).catch(() => alert('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาส่งออกเป็นไฟล์ JSON'));
+      }
+    }
+
+    function exportStaffPackage() {
+      if (!logs.length) {
+        alert('ยังไม่มีข้อมูลที่บันทึกไว้ให้ส่งออกครับ');
+        return;
+      }
+      const p = loadStaffProfile();
+      const tag = (p.empId || p.empName || 'staff').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fname = `PQC_SelfEntry_${tag}_${new Date().toISOString().slice(0,10)}.json`;
+      const jsonStr = JSON.stringify(buildStaffPackage(), null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+      if (navigator.share && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) && !isWeChat()) {
+        const file = new File([blob], fname, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'PQC Staff Self-Entry JSON' }).catch(() => {});
+          return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (isWeChat()) {
+        copyStaffPackageJSON();
+      }
+    }
+
+    function mergeLogs(incoming) {
+      if (!Array.isArray(incoming)) return 0;
+      const seen = new Set(logs.map(x => x.id));
+      let added = 0;
+      incoming.forEach(item => {
+        if (item && item.id && !seen.has(item.id)) {
+          logs.push(item);
+          seen.add(item.id);
+          added++;
         }
       });
-      const inpCount = document.getElementById('inpIssueCount');
-      if (inpCount) inpCount.value = total;
+      logs.sort((a, b) => String(b.id).localeCompare(String(a.id)));
+      safeSaveLogs(logs);
+      return added;
     }
-  }
 
-  function setStatus(type, msg) {
-    const box = document.getElementById('statusBox');
-    box.className = type;
-    box.textContent = msg;
-    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
-  function clearStatus() {
-    const box = document.getElementById('statusBox');
-    box.className = '';
-    box.style.display = '';
-    box.textContent = '';
-  }
-
-  function initDateTime() {
-    const now = new Date();
-    const pad = n => String(n).padStart(2, '0');
-    document.getElementById('inpDate').value =
-      `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-    document.getElementById('inpTime').value =
-      `${pad(now.getHours())}:${pad(now.getMinutes())}`;
-
-    const h = Math.floor(now.getHours() / 2) * 2;
-    const roundVal = `${pad(h)}:00`;
-    const roundEl = document.getElementById('inpRound');
-    if ([...roundEl.options].some(o => o.value === roundVal)) {
-      roundEl.value = roundVal;
-    }
-  }
-
-  function compressImageToDataUrl(file, maxSize = 800, quality = 0.72) {
-    return new Promise((resolve, reject) => {
+    function importStaffPackage(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          let { width, height } = img;
-          if (width > height && width > maxSize) {
-            height = Math.round((height * maxSize) / width);
-            width = maxSize;
-          } else if (height >= width && height > maxSize) {
-            width = Math.round((width * maxSize) / height);
-            height = maxSize;
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.onerror = reject;
-        img.src = ev.target.result;
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : (parsed.logs || []);
+          const added = mergeLogs(list);
+          renderLogs();
+          alert(`นำเข้าข้อมูลสำเร็จ! เพิ่มรายการใหม่ ${added} แถว (ข้ามรายการซ้ำอัตโนมัติ)`);
+        } catch (err) {
+          alert('ไฟล์ JSON ไม่ถูกต้องหรือไม่สามารถอ่านได้ครับ');
+        }
+        input.value = '';
       };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
+      reader.readAsText(file);
+    }
+
+
+    const ONLINE_CFG_KEY = 'pqc_online_checksheet_cfg';
+    const SYNC_QUEUE_KEY = 'pqc_online_sync_queue';
+
+    const DEFAULT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz-QtPPGJd8gvdMuBMoN9eDyPn6T7OHCunbA9T0UIIvOOm8k91zcTDUPQQIoPkKFbzB/exec";
+
+    let isOnlineConnected = null;
+
+    function loadOnlineConfig() {
+      return { url: DEFAULT_WEBHOOK_URL };
+    }
+
+    function saveOnlineConfig() {
+      updateSyncBadge();
+    }
+
+    function hydrateOnlineConfigUI() {
+      const urlInput = document.getElementById('cfgWebhookUrl');
+      if (urlInput) urlInput.value = DEFAULT_WEBHOOK_URL;
+      updateQueueUI();
+      updateSyncBadge();
+      checkOnlineStatus();
+    }
+
+    function loadSyncQueue() {
+      try { return JSON.parse(localStorage.getItem(SYNC_QUEUE_KEY) || '[]'); }
+      catch (e) { return []; }
+    }
+
+    function saveSyncQueue(q) {
+      try { localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(q)); } catch (e) {}
+      updateQueueUI();
+    }
+
+    function updateQueueUI() {
+      const q = loadSyncQueue();
+      const el = document.getElementById('queueCount');
+      const btn = document.getElementById('btnFlushQueue');
+      if (el) el.textContent = String(q.length);
+      if (btn) btn.classList.toggle('hidden', q.length === 0);
+    }
+
+    function setConnectionUI(connected) {
+      isOnlineConnected = connected;
+      const card = document.getElementById('connStatusCard');
+      const dot = document.getElementById('connStatusDot');
+      const txt = document.getElementById('connStatusText');
+      const badge = document.getElementById('syncStatusBadge');
+      const q = loadSyncQueue();
+
+      if (connected === true) {
+        if (card) card.style.borderLeftColor = '#15803d';
+        if (dot) dot.style.background = '#16a34a';
+        if (txt) {
+          txt.textContent = 'เชื่อมต่อแล้ว';
+          txt.style.color = '#15803d';
+        }
+        if (badge) badge.textContent = q.length > 0 ? `เชื่อมต่อแล้ว (ค้างส่ง ${q.length})` : 'เชื่อมต่อแล้ว';
+      } else if (connected === false) {
+        if (card) card.style.borderLeftColor = '#b91c1c';
+        if (dot) dot.style.background = '#dc2626';
+        if (txt) {
+          txt.textContent = 'ไม่ได้เชื่อมต่อ';
+          txt.style.color = '#b91c1c';
+        }
+        if (badge) badge.textContent = q.length > 0 ? `ไม่ได้เชื่อมต่อ (ค้างส่ง ${q.length})` : 'ไม่ได้เชื่อมต่อ';
+      } else {
+        if (card) card.style.borderLeftColor = '#64748b';
+        if (dot) dot.style.background = '#94a3b8';
+        if (txt) {
+          txt.textContent = 'กำลังตรวจสอบการเชื่อมต่อ...';
+          txt.style.color = '#334155';
+        }
+        if (badge) badge.textContent = 'กำลังตรวจสอบ...';
+      }
+    }
+
+    function updateSyncBadge() {
+      setConnectionUI(isOnlineConnected);
+    }
+
+    async function checkOnlineStatus() {
+      if (!navigator.onLine) {
+        setConnectionUI(false);
+        return false;
+      }
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        const res = await fetch(DEFAULT_WEBHOOK_URL, {
+          method: 'GET',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          setConnectionUI(true);
+          return true;
+        }
+        setConnectionUI(false);
+        return false;
+      } catch (err) {
+        // Fallback probe in case browser blocks CORS reading GET body
+        try {
+          const controller2 = new AbortController();
+          const timer2 = setTimeout(() => controller2.abort(), 5000);
+          await fetch(DEFAULT_WEBHOOK_URL, {
+            method: 'GET',
+            mode: 'no-cors',
+            cache: 'no-store',
+            signal: controller2.signal
+          });
+          clearTimeout(timer2);
+          setConnectionUI(true);
+          return true;
+        } catch (err2) {
+          setConnectionUI(false);
+          return false;
+        }
+      }
+    }
+
+    async function postPayloadToWebhook(payload) {
+      const cfg = loadOnlineConfig();
+      if (!cfg.url) return { ok: false, reason: 'NO_URL' };
+      const body = JSON.stringify({
+        submittedAt: new Date().toISOString(),
+        source: isWeChat() ? 'WeChat' : (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'iOS' : 'Android/Web'),
+        ...payload
+      });
+      try {
+        await fetch(cfg.url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body
+        });
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, reason: String(err) };
+      }
+    }
+
+    async function enqueueAndTrySync(rows) {
+      if (!rows || !rows.length) return;
+      const cfg = loadOnlineConfig();
+      if (!cfg.url) return;
+      const packet = {
+        packetId: 'PKT-' + Date.now(),
+        staff: loadStaffProfile(),
+        rows
+      };
+      const res = await postPayloadToWebhook(packet);
+      const msgEl = document.getElementById('onlineConfigMsg');
+      if (res.ok) {
+        setConnectionUI(true);
+        if (msgEl) msgEl.textContent = '✓ ส่งข้อมูลแล้ว (' + rows.length + ' แถว)';
+      } else {
+        setConnectionUI(false);
+        const q = loadSyncQueue();
+        q.push(packet);
+        saveSyncQueue(q);
+        if (msgEl) msgEl.textContent = '⚠ เก็บเข้าคิวรอส่ง (' + q.length + ' แพ็กเกจ)';
+      }
+      updateSyncBadge();
+    }
+
+    async function flushSyncQueue() {
+      const cfg = loadOnlineConfig();
+      if (!cfg.url) {
+        alert('กรุณาใส่ Webhook / Google Apps Script Web App URL ก่อนครับ');
+        return;
+      }
+      const q = loadSyncQueue();
+      if (!q.length) {
+        alert('ไม่มีคิวที่ค้างส่งครับ');
+        return;
+      }
+      const remaining = [];
+      let sent = 0;
+      for (const pkt of q) {
+        const res = await postPayloadToWebhook(pkt);
+        if (res.ok) sent++;
+        else remaining.push(pkt);
+      }
+      saveSyncQueue(remaining);
+      updateSyncBadge();
+      alert(`ส่งคิวสำเร็จ ${sent} แพ็กเกจ (คงเหลือ ${remaining.length})`);
+    }
+
+    async function testWebhookConnection() {
+      const cfg = loadOnlineConfig();
+      if (!cfg.url) {
+        alert('กรุณาใส่ URL ของ Google Apps Script Web App ก่อนครับ');
+        return;
+      }
+      const res = await postPayloadToWebhook({ ping: true, app: 'PQC_Online_CheckSheet' });
+      const msgEl = document.getElementById('onlineConfigMsg');
+      if (res.ok) {
+        if (msgEl) msgEl.textContent = '✓ ส่งคำขอทดสอบไปยัง Web App แล้ว (ตรวจสอบแถว Ping ในชีต)';
+        alert('ส่งคำขอทดสอบไปยัง Web App แล้วครับ');
+      } else {
+        if (msgEl) msgEl.textContent = '✗ เชื่อมต่อไม่ได้: ' + res.reason;
+      }
+    }
+
+    function copyAppsScriptTemplate() {
+      const scriptCode = `/**
+ * PQC Online Check Sheet — Google Apps Script (Code.gs)
+ * เวอร์ชัน: เก็บชีทรวม (All_Logs) + แยกชีทตามสถานีตรวจ (Station) อัตโนมัติ
+ *
+ * วิธีติดตั้ง:
+ * 1. เปิด Google Sheet ของคุณ > เมนู Extensions (ส่วนขยาย) > Apps Script
+ * 2. ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดนี้ลงไป > กดบันทึก (Save)
+ * 3. เลือกฟังก์ชัน setupAllSheets แล้วกด Run ครั้งแรกเพื่อสร้างชีทรวมและชีททั้ง 6 สถานีพร้อมหัวตาราง
+ * 4. กด Deploy (ทำให้ใช้งานได้) > New deployment (การทำให้ใช้งานได้รายการใหม่)
+ *    - Select type: Web app (เว็บแอป)
+ *    - Execute as: Me (ฉัน)
+ *    - Who has access: Anyone (ทุกคน)
+ * 5. คัดลอก Web App URL (.../exec) ไปวางในช่อง "Webhook / Apps Script Web App URL" ของหน้าเว็บ
+ */
+
+const MASTER_SHEET = 'All_Logs';
+
+const STATION_SHEETS = [
+  'Door line',
+  'Pre cabinet (U-point)',
+  'Final (A-point)',
+  'Test room',
+  'Long term',
+  'Packing (C-point)'
+];
+
+const HEADERS = [
+  'SubmittedAt',
+  'Source',
+  'PacketID',
+  'EmpID',
+  'EmpName',
+  'Log_ID',
+  'Date',
+  'Time',
+  'Round',
+  'Line',
+  'Shift',
+  'Station',
+  'DocNo',
+  'Condition',
+  'Patrol',
+  'Operator',
+  'Score',
+  'DummyRes',
+  'DummyType',
+  'DummyID',
+  'DummyAction',
+  'Barcode',
+  'Model',
+  'Customer',
+  'Item',
+  'Result',
+  'Actual',
+  'HasPhoto',
+  'Remark',
+  'Status'
+];
+
+/**
+ * ป้องกันชื่อชีทมีอักขระต้องห้ามหรือยาวเกิน 100 ตัวอักษร
+ */
+function sanitizeSheetName_(name) {
+  const cleaned = String(name || 'Unknown_Station')
+    .replace(/[:\\\\/?*\\[\\]]/g, '_')
+    .trim();
+  return cleaned.slice(0, 100) || 'Unknown_Station';
+}
+
+/**
+ * สร้าง/ดึงชีตตามชื่อ พร้อมจัดรูปแบบหัวตารางอัตโนมัติถ้ายังว่าง
+ */
+function getOrCreateSheet_(sheetName, headerColor) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const safeName = sanitizeSheetName_(sheetName);
+  let sh = ss.getSheetByName(safeName);
+  if (!sh) {
+    sh = ss.insertSheet(safeName);
   }
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(HEADERS);
+    const headerRange = sh.getRange(1, 1, 1, HEADERS.length);
+    headerRange
+      .setBackground(headerColor || '#1e40af')
+      .setFontColor('#ffffff')
+      .setFontWeight('bold')
+      .setHorizontalAlignment('center');
+    sh.setFrozenRows(1);
+    headerRange.createFilter();
+  }
+  return sh;
+}
 
-  function renderDummyList() {
-    const container = document.getElementById('dummyListContainer');
-    container.innerHTML = '';
+/**
+ * กด Run ครั้งแรกใน Apps Script Editor เพื่อสร้างชีทรวม All_Logs และชีททั้ง 6 สถานีล่วงหน้า
+ */
+function setupAllSheets() {
+  getOrCreateSheet_(MASTER_SHEET, '#0f172a');
+  STATION_SHEETS.forEach(function (st) {
+    getOrCreateSheet_(st, '#1e40af');
+  });
+  Logger.log('สร้างชีทครบแล้ว: ' + MASTER_SHEET + ' + ' + STATION_SHEETS.join(', '));
+}
 
-    dummyStates.forEach((d, idx) => {
-      const requiredTag = idx < 2 ? ' (บังคับ *)' : ' (ถ้ามี)';
+/**
+ * เพิ่มหลายแถวพร้อมกันลงในชีทที่กำหนด (เร็วกว่า appendRow ทีละแถว)
+ */
+function appendBatch_(sheet, values) {
+  if (!values || values.length === 0) return;
+  const startRow = sheet.getLastRow() + 1;
+  sheet.getRange(startRow, 1, values.length, HEADERS.length).setValues(values);
+}
+
+/**
+ * สำหรับทดสอบเปิดลิงก์ Web App ผ่านเบราว์เซอร์ เพื่อเช็กจำนวนข้อมูลในแต่ละชีท
+ */
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const counts = {};
+
+    const master = getOrCreateSheet_(MASTER_SHEET, '#0f172a');
+    counts[MASTER_SHEET] = Math.max(0, master.getLastRow() - 1);
+
+    STATION_SHEETS.forEach(function (st) {
+      const sh = ss.getSheetByName(st);
+      counts[st] = sh ? Math.max(0, sh.getLastRow() - 1) : 0;
+    });
+
+    return jsonResponse_({
+      ok: true,
+      app: 'PQC_Online_CheckSheet',
+      status: 'running',
+      recordCounts: counts,
+      timestamp: new Date().toISOString()
+    });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  }
+}
+
+/**
+ * รับข้อมูล JSON จากหน้าเว็บ Patrol Inspection Online Check Sheet
+ * แล้วบันทึกลงทั้งชีทรวม (All_Logs) และแยกตามชีทของแต่ละ Station อัตโนมัติ
+ */
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const data = JSON.parse(raw);
+    const submittedAt = data.submittedAt || new Date().toISOString();
+    const source = data.source || '';
+
+    const masterSheet = getOrCreateSheet_(MASTER_SHEET, '#0f172a');
+
+    // กรณีทดสอบการเชื่อมต่อ (Ping) — บันทึกเฉพาะใน All_Logs
+    if (data.ping === true) {
+      const tz = Session.getScriptTimeZone();
+      const now = new Date();
+      appendBatch_(masterSheet, [[
+        submittedAt,
+        source,
+        'PING-' + Date.now(),
+        '',
+        '',
+        'PING-TEST',
+        Utilities.formatDate(now, tz, 'yyyy-MM-dd'),
+        Utilities.formatDate(now, tz, 'HH:mm'),
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        'PING_CONNECTION_TEST',
+        'OK',
+        '',
+        '',
+        'ทดสอบการเชื่อมต่อจากหน้าเว็บสำเร็จ',
+        'Test Ping'
+      ]]);
+      return jsonResponse_({
+        ok: true,
+        ping: true,
+        sheet: MASTER_SHEET,
+        message: 'Ping recorded successfully'
+      });
+    }
+
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    const staff = data.staff || {};
+    const packetId = data.packetId || '';
+
+    if (rows.length === 0) {
+      return jsonResponse_({ ok: true, count: 0, message: 'No rows to insert' });
+    }
+
+    const allValues = [];
+    const byStation = {};
+
+    rows.forEach(function (r) {
+      const rowValues = [
+        submittedAt,
+        source,
+        packetId,
+        staff.empId || '',
+        staff.empName || '',
+        r.id || '',
+        r.date || '',
+        r.time || '',
+        r.round || '',
+        r.line || '',
+        r.shift || '',
+        r.station || '',
+        r.docNo || '',
+        r.cond || '',
+        r.patrol || '',
+        r.operator || '',
+        r.score !== undefined ? r.score : '',
+        r.dummyRes || '',
+        r.dummyType || '',
+        r.dummyId || '',
+        r.dummyAction || '',
+        r.barcode || '',
+        r.model || '',
+        r.cust || '',
+        r.item || '',
+        r.result || '',
+        r.actual || '',
+        r.photo ? 'มีรูปภาพ' : 'ไม่มี',
+        r.remark || '',
+        r.status || ''
+      ];
+
+      allValues.push(rowValues);
+
+      const stationKey = sanitizeSheetName_(r.station || 'Unknown_Station');
+      if (!byStation[stationKey]) {
+        byStation[stationKey] = [];
+      }
+      byStation[stationKey].push(rowValues);
+    });
+
+    // 1. บันทึกลงชีทรวม All_Logs
+    appendBatch_(masterSheet, allValues);
+
+    // 2. แยกบันทึกลงแต่ละชีทตาม Station
+    const stationNames = Object.keys(byStation);
+    stationNames.forEach(function (stName) {
+      const stSheet = getOrCreateSheet_(stName, '#1e40af');
+      appendBatch_(stSheet, byStation[stName]);
+    });
+
+    return jsonResponse_({
+      ok: true,
+      count: allValues.length,
+      masterSheet: MASTER_SHEET,
+      stationsUpdated: stationNames,
+      packetId: packetId
+    });
+  } catch (err) {
+    return jsonResponse_({
+      ok: false,
+      error: String(err)
+    });
+  } finally {
+    try {
+      lock.releaseLock();
+    } catch (e) {}
+  }
+}
+
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+`;
+      const temp = document.createElement('textarea');
+      temp.value = scriptCode;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      alert('คัดลอกโค้ด Google Apps Script (Code.gs แบบแยกชีท + All_Logs) เรียบร้อยแล้ว! วางใน Extensions > Apps Script ของ Google Sheet แล้ว Deploy เป็น Web App');
+    }
+
+    function init() {
+      const now = new Date();
+      document.getElementById('inpDate').value = now.toISOString().split('T')[0];
+      document.getElementById('inpTime').value = now.toTimeString().slice(0,5);
+      const hr = now.getHours();
+      let defaultRound = '08:00-10:00';
+      if (hr >= 20 && hr < 22) defaultRound = '20:00-22:00';
+      else if (hr >= 22 || hr === 0) defaultRound = '22:10-00:10';
+      else if (hr >= 1 && hr < 3) defaultRound = '01:00-03:00';
+      else if (hr >= 3 && hr < 5) defaultRound = '03:10-05:10';
+      else if (hr >= 5 && hr < 8) defaultRound = '05:30-08:00';
+      else if (hr >= 8 && hr < 10) defaultRound = '08:00-10:00';
+      else if (hr >= 10 && hr < 13) defaultRound = '10:10-12:10';
+      else if (hr >= 13 && hr < 15) defaultRound = '13:00-15:00';
+      else if (hr >= 15 && hr < 17) defaultRound = '15:10-17:10';
+      else if (hr >= 17 && hr < 20) defaultRound = '17:30-20:00';
+      const roundSel = document.getElementById('inpRound');
+      if (roundSel) roundSel.value = defaultRound;
+      if (isWeChat()) {
+        const wb = document.getElementById('wechatBanner');
+        if (wb) wb.classList.remove('hidden');
+      }
+      hydrateOnlineConfigUI();
+      onContextChange();
+      renderLogs();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (tab === 'form') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('tab-form').classList.remove('hidden');
+        document.getElementById('tab-dashboard').classList.add('hidden');
+      } else {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('tab-form').classList.add('hidden');
+        document.getElementById('tab-dashboard').classList.remove('hidden');
+        renderLogs();
+      }
+    }
+
+    function onContextChange() {
+      const line = document.getElementById('inpLine').value;
+      const shift = document.getElementById('inpShift').value;
+      const stSel = document.getElementById('inpStation');
+      const prevSt = stSel.value;
+      const stations = Object.keys(HEADCOUNT[line] || HEADCOUNT['B line']);
+      stSel.innerHTML = stations.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (prevSt && stations.includes(prevSt)) {
+        stSel.value = prevSt;
+      } else {
+        stSel.selectedIndex = 0;
+      }
+
+      const station = stSel.value;
+      const key = `${line}|${shift}`;
+      document.getElementById('inpPatrol').value = (PATROL_MAP[key] && PATROL_MAP[key][station]) || '-';
+      document.getElementById('inpDocNo').value = DOC_MAP[station] || '-';
+
+      opPhotos = {};
+      chkPhotos = {};
+
+      const count = HEADCOUNT[line][station] || 2;
+      const defaults = (STAFF_DEFAULT[key] && STAFF_DEFAULT[key][station]) || [];
+      const stationStaffOptions = defaults.map((s, sIdx) => `<option value="${sIdx}">${s.id ? s.id + ' ' : ''}${s.name}</option>`).join('');
+      document.getElementById('headcountBadge').textContent = `(จำนวนมาตรฐาน: ${count} คน — ดึงรายชื่อประจำจุดอัตโนมัติ / เลือกเปลี่ยนคนได้)`;
+      const opWrap = document.getElementById('operatorsContainer');
+      opWrap.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const d = defaults[i] || { id: '', name: '', start: '' };
+        opWrap.innerHTML += `
+          <div class="operator-card" id="opCard_${i}">
+            <div class="op-header">
+              <span>พนักงานประจำจุดคนที่ #${i+1}</span>
+              <span class="op-new-status"></span>
+            </div>
+            <div class="op-grid-top">
+              <div>
+                <label>เลือกจากรายชื่อจุดนี้</label>
+                <select class="op-select" onchange="onOperatorSelect(this, ${i})" style="background:#fff; font-weight:600;">
+                  <option value="">-- เลือกพนักงานประจำจุด --</option>
+                  ${stationStaffOptions}
+                  <option value="__CUSTOM__">➕ อื่นๆ (กรอกเอง)</option>
+                </select>
+              </div>
+              <div><label>รหัสพนักงาน</label><input type="text" class="op-id" value="${d.id}" placeholder="Emp ID" /></div>
+              <div><label>ชื่อ-นามสกุล (แก้ไข/เปลี่ยนคนได้)</label><input type="text" class="op-name" value="${d.name}" placeholder="ชื่อ-นามสกุล" /></div>
+              <div><label>วันที่เริ่มจุดงาน (เช็ค 21 วัน)</label><input type="date" class="op-start" value="${d.start}" onchange="checkNewMember(this)" /></div>
+              <div><label>คะแนน Dummy เฉลี่ย</label><input type="number" class="op-score" min="0" max="100" value="100" readonly style="background:#eff6ff; font-weight:700; color:#1e40af;" title="คำนวณอัตโนมัติจากผล Dummy" /></div>
+            </div>
+            <div class="dummy-section">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
+                <span style="font-size:12px; font-weight:700; color:#92400e;">🧪 รายการทดสอบ Dummy (เพิ่มได้หลายรายการ — คำนวณคะแนนอัตโนมัติ)</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addDummyRow(${i})">➕ เพิ่มการทดสอบ Dummy</button>
+              </div>
+              <div class="dummy-list" id="dummyList_${i}"></div>
+            </div>
+            <div style="margin-top:8px;" class="photo-box">
+              <label class="photo-btn">📷 แนบรูปถ่าย Dummy / หลักฐาน<input type="file" accept="image/*" onchange="handlePhoto(this, 'op', ${i})" /></label>
+              <div id="opPreview_${i}" class="photo-box"></div>
+            </div>
+          </div>`;
+      }
+      document.querySelectorAll('.op-select').forEach((sel, idx) => {
+        if (defaults[idx]) sel.value = String(idx);
+      });
+      document.querySelectorAll('.op-start').forEach(el => checkNewMember(el));
+      hydrateStaffProfileUI();
+      const prof = loadStaffProfile();
+      if (prof.empId || prof.empName) {
+        const c0 = document.getElementById('opCard_0');
+        if (c0) {
+          if (prof.empId) c0.querySelector('.op-id').value = prof.empId;
+          if (prof.empName) c0.querySelector('.op-name').value = prof.empName;
+          if (prof.startDate) {
+            const s0 = c0.querySelector('.op-start');
+            s0.value = prof.startDate;
+            checkNewMember(s0);
+          }
+        }
+      }
+      const curDate = document.getElementById('inpDate').value;
+      for (let i = 0; i < count; i++) {
+        addDummyRow(i);
+        updateDummyDailyLock(i, curDate, line, shift, station);
+      }
+
+      const chkWrap = document.getElementById('checklistContainer');
+      const items = CHECKLISTS[station] || [];
+      chkWrap.innerHTML = items.map((item, idx) => `
+        <div class="check-item">
+          <div><strong>${idx+1}.</strong> ${item}</div>
+          <select class="chk-result"><option value="OK">OK</option><option value="NG">NG</option><option value="N/A">N/A</option></select>
+          <input type="text" class="chk-val" placeholder="ค่าที่วัดได้จริง" />
+          <div class="photo-box">
+            <label class="photo-btn">📷 ใส่รูป<input type="file" accept="image/*" onchange="handlePhoto(this, 'chk', ${idx})" /></label>
+            <div id="chkPreview_${idx}" class="photo-box"></div>
+          </div>
+        </div>`).join('');
+    }
+
+    function handlePhoto(input, type, idx) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 640;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+          if (type === 'op') {
+            opPhotos[idx] = dataUrl;
+            renderThumb('opPreview_' + idx, dataUrl, 'op', idx);
+          } else {
+            chkPhotos[idx] = dataUrl;
+            renderThumb('chkPreview_' + idx, dataUrl, 'chk', idx);
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderThumb(containerId, dataUrl, type, idx) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = dataUrl ? `
+        <div class="thumb-wrap">
+          <img class="thumb" src="${dataUrl}" onclick="openModal('${dataUrl}')" title="คลิกดูรูปใหญ่" />
+          <button type="button" class="thumb-del" onclick="removePhoto('${type}', ${idx})">×</button>
+        </div>` : '';
+    }
+
+    function removePhoto(type, idx) {
+      if (type === 'op') { delete opPhotos[idx]; renderThumb('opPreview_' + idx, '', 'op', idx); }
+      else { delete chkPhotos[idx]; renderThumb('chkPreview_' + idx, '', 'chk', idx); }
+    }
+
+    function openModal(src) {
+      document.getElementById('imgModalSrc').src = src;
+      document.getElementById('imgModal').classList.remove('hidden');
+    }
+
+    function getDummyScore(res) {
+      if (res === 'PASS_1') return 100;
+      if (res === 'PASS_2') return 75;
+      if (res === 'FAIL') return 50;
+      if (res === 'NOT_TESTED') return 25;
+      return 100;
+    }
+
+    function getDummyLabel(res) {
+      if (res === 'PASS_1') return 'ผ่านครั้งที่ 1 (100)';
+      if (res === 'PASS_2') return 'ผ่านครั้งที่ 2 (75)';
+      if (res === 'FAIL') return 'ไม่ผ่าน (50)';
+      if (res === 'NOT_TESTED') return 'ไม่ทดสอบ (25)';
+      return res;
+    }
+
+    function addDummyRow(opIdx) {
+      const list = document.getElementById('dummyList_' + opIdx);
+      if (!list) return;
       const row = document.createElement('div');
       row.className = 'dummy-row';
       row.innerHTML = `
-        <div class="dummy-row-head">
-          <span>Dummy คนที่ ${idx + 1}${requiredTag}</span>
-          <span style="font-size:12px; color:#64748b;">${d.photoName ? 'มีรูปแนบแล้ว' : 'ยังไม่มีรูป'}</span>
+        <div>
+          <label>ผลทดสอบ Dummy</label>
+          <select class="op-dummy-res" onchange="onDummyResultChange(this, ${opIdx})">
+            <option value="PASS_1">ทดสอบ 1 ครั้ง ผ่าน (100 คะแนน)</option>
+            <option value="PASS_2">ทดสอบ 2 ครั้ง ผ่าน (75 คะแนน)</option>
+            <option value="FAIL">ไม่ผ่าน (50 คะแนน)</option>
+            <option value="NOT_TESTED">ไม่ทำการทดสอบ (25 คะแนน)</option>
+          </select>
         </div>
-        <div class="dummy-fields">
-          <div class="field">
-            <label>ชื่อ / รหัสพนักงาน</label>
-            <input type="text" data-d-idx="${idx}" data-d-field="name" placeholder="เช่น EMP001 สมชาย" value="${(d.name || '').replace(/"/g, '&quot;')}" />
-          </div>
-          <div class="field">
-            <label>รายละเอียดการทดสอบ (Test Detail)</label>
-            <input type="text" data-d-idx="${idx}" data-d-field="testDetail" placeholder="เช่น ทดสอบจุดหยอดกาว / Pull test / วัดค่า" value="${(d.testDetail || '').replace(/"/g, '&quot;')}" />
-          </div>
+        <div>
+          <label>ประเภท Dummy</label>
+          <select class="op-dummy-type">
+            <option value="Appearance / Defect Dummy">Appearance / Defect Dummy</option>
+            <option value="Profting / PCB Dummy">Profting / PCB Dummy</option>
+            <option value="Eva Leak Calibrate">Eva Leak Calibrate</option>
+            <option value="Auto ESD Checker">Auto ESD Checker</option>
+            <option value="Safety / Ground Dummy">Safety / Ground Dummy</option>
+            <option value="อื่นๆ">อื่นๆ</option>
+          </select>
         </div>
-        <div class="dummy-photo-box">
-          <input type="file" accept="image/*" capture="environment" data-d-photo="${idx}" style="font-size:12.5px;" />
-          <img class="photo-preview ${d.photoDataUrl ? 'has-img' : ''}" src="${d.photoDataUrl || ''}" alt="Dummy photo" />
-          ${d.photoDataUrl ? `<button type="button" class="btn-mini" data-d-clear-photo="${idx}">ลบรูป</button>` : ''}
+        <div>
+          <label>รหัส Dummy</label>
+          <input type="text" class="op-dummy-id" placeholder="DM-01" />
+        </div>
+        <div>
+          <label>การดำเนินการ (กรณีไม่ผ่าน)</label>
+          <select class="op-dummy-action" disabled style="background:#f1f5f9;">
+            <option value="">- ไม่ต้องระบุ -</option>
+            <option value="Retest">Retest</option>
+            <option value="Retraining">Retraining</option>
+          </select>
+        </div>
+        <div>
+          <label>หมายเหตุ Dummy</label>
+          <input type="text" class="op-dummy-remark" placeholder="ระบุอาการ/รายละเอียด..." />
+        </div>
+        <div style="display:flex; align-items:end;">
+          <button type="button" class="btn btn-danger btn-sm" onclick="removeDummyRow(this, ${opIdx})" title="ลบรายการนี้">✕</button>
         </div>
       `;
-      container.appendChild(row);
-    });
+      list.appendChild(row);
+      recalcOperatorScore(opIdx);
+    }
 
-    container.querySelectorAll('input[data-d-field]').forEach(inp => {
-      inp.addEventListener('input', e => {
-        const idx = Number(e.target.getAttribute('data-d-idx'));
-        const field = e.target.getAttribute('data-d-field');
-        dummyStates[idx][field] = e.target.value;
-        updateDummyCount();
-      });
-    });
-
-    container.querySelectorAll('input[type="file"][data-d-photo]').forEach(inp => {
-      inp.addEventListener('change', async e => {
-        const idx = Number(e.target.getAttribute('data-d-photo'));
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        try {
-          const dataUrl = await compressImageToDataUrl(file);
-          dummyStates[idx].photoDataUrl = dataUrl;
-          dummyStates[idx].photoName = file.name;
-          renderDummyList();
-        } catch (err) {
-          setStatus('err', 'ไม่สามารถอ่านไฟล์รูปภาพได้');
-        }
-      });
-    });
-
-    container.querySelectorAll('button[data-d-clear-photo]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        const idx = Number(e.target.getAttribute('data-d-clear-photo'));
-        dummyStates[idx].photoDataUrl = '';
-        dummyStates[idx].photoName = '';
-        renderDummyList();
-      });
-    });
-
-    updateDummyCount();
-  }
-
-  function updateDummyCount() {
-    const count = dummyStates.filter(d => (d.name || '').trim()).length;
-    document.getElementById('dummyCountBadge').textContent = `${count} / 5 ชื่อ`;
-  }
-
-  function updateSummaryStats() {
-    const station = document.getElementById('inpStation').value;
-    const cfg = STATION_CONFIG[station];
-    let total = 0;
-    cfg.items.forEach(it => {
-      const st = itemStates[it.id];
-      if (st && st.result) total++;
-    });
-    document.getElementById('selectedCountBadge').textContent = `กรอกแล้ว ${total} / ${cfg.items.length} รายการ`;
-    updateSummaryPreview();
-  }
-
-  function renderChecklist() {
-    const station = document.getElementById('inpStation').value;
-    const cfg = STATION_CONFIG[station];
-    document.getElementById('docBadge').textContent = cfg.docNo;
-    document.getElementById('checklistTitle').textContent = `3. รายการตรวจสอบ — ${station}`;
-
-    const container = document.getElementById('checklistContainer');
-    container.innerHTML = '';
-
-    cfg.items.forEach(it => {
-      if (!itemStates[it.id]) {
-        itemStates[it.id] = { operator: '', result: '', actual: '' };
+    function removeDummyRow(btn, opIdx) {
+      const list = document.getElementById('dummyList_' + opIdx);
+      if (!list) return;
+      if (list.children.length <= 1) {
+        alert('ต้องมีรายการทดสอบ Dummy อย่างน้อย 1 รายการ (หากไม่ได้ทดสอบให้เลือก "ไม่ทำการทดสอบ")');
+        return;
       }
-      const st = itemStates[it.id];
-
-      const card = document.createElement('div');
-      card.className = 'check-item' + (it.isNew ? ' is-new' : '');
-
-      card.innerHTML = `
-        <div class="check-head">
-          <div class="check-name">
-            <span class="check-id">${it.id}</span>${it.name}
-          </div>
-          ${it.isNew ? '<span class="tag-new">รายการเพิ่มใหม่</span>' : ''}
-        </div>
-        <div class="check-std"><strong>มาตรฐาน:</strong> ${it.std}</div>
-        <div class="check-controls">
-          <input type="text" placeholder="Operator (รหัส / ชื่อ)" value="${st.operator.replace(/"/g, '&quot;')}" data-id="${it.id}" data-field="operator" />
-          <div class="btn-group">
-            <button type="button" class="res-btn ${st.result === 'OK' ? 'active-ok' : ''}" data-id="${it.id}" data-res="OK">OK</button>
-            <button type="button" class="res-btn ${st.result === 'NG' ? 'active-ng' : ''}" data-id="${it.id}" data-res="NG">NG</button>
-            <button type="button" class="res-btn ${st.result === 'N/A' ? 'active-na' : ''}" data-id="${it.id}" data-res="N/A">N/A</button>
-          </div>
-          <input type="text" placeholder="ค่าที่วัดได้จริง / รายละเอียด" value="${st.actual.replace(/"/g, '&quot;')}" data-id="${it.id}" data-field="actual" />
-        </div>
-      `;
-
-      container.appendChild(card);
-    });
-
-    container.querySelectorAll('input[data-field]').forEach(inp => {
-      inp.addEventListener('input', e => {
-        const id = e.target.getAttribute('data-id');
-        const field = e.target.getAttribute('data-field');
-        itemStates[id][field] = e.target.value;
-      });
-    });
-
-    container.querySelectorAll('button[data-res]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        const id = e.target.getAttribute('data-id');
-        const res = e.target.getAttribute('data-res');
-        itemStates[id].result = itemStates[id].result === res ? '' : res;
-        manualIssueOverride = false;
-        renderChecklist();
-      });
-    });
-
-    updateSummaryStats();
-  }
-
-  document.getElementById('inpIssueCount').addEventListener('input', () => {
-    manualIssueOverride = true;
-    updateSummaryStats();
-  });
-
-  document.getElementById('inpStation').addEventListener('change', () => {
-    clearStatus();
-    manualIssueOverride = false;
-    renderChecklist();
-  });
-
-  document.getElementById('toggleSettingsBtn').addEventListener('click', () => {
-    const p = document.getElementById('settingsPanel');
-    p.style.display = p.style.display === 'none' ? 'block' : 'none';
-  });
-
-  document.getElementById('clearResultsBtn').addEventListener('click', () => {
-    const station = document.getElementById('inpStation').value;
-    const cfg = STATION_CONFIG[station];
-    cfg.items.forEach(it => {
-      itemStates[it.id] = { operator: '', result: '', actual: '' };
-    });
-    manualIssueOverride = false;
-    document.getElementById('inpProblemNotes').value = '';
-    renderChecklist();
-    clearStatus();
-  });
-
-  document.getElementById('submitBtn').addEventListener('click', async () => {
-    const url = document.getElementById('webhookUrl').value.trim();
-    if (!url) {
-      setStatus('err', 'กรุณาระบุ Webhook URL ในส่วนตั้งค่า');
-      return;
+      btn.closest('.dummy-row').remove();
+      recalcOperatorScore(opIdx);
     }
 
-    const activeDummies = dummyStates
-      .filter(d => (d.name || '').trim())
-      .slice(0, 5)
-      .map(d => ({
-        name: d.name.trim(),
-        testDetail: (d.testDetail || '').trim(),
-        photoName: d.photoName || '',
-        photoDataUrl: d.photoDataUrl || ''
-      }));
+    function onDummyResultChange(sel, opIdx) {
+      const row = sel.closest('.dummy-row');
+      const val = sel.value;
+      const actionSel = row.querySelector('.op-dummy-action');
 
-    if (activeDummies.length < 2) {
-      setStatus('err', 'กรุณากรอกรายชื่อ Dummy อย่างน้อย 2 ชื่อ (สูงสุด 5 ชื่อ)');
-      return;
+      row.classList.toggle('dummy-ng', val === 'FAIL');
+      row.classList.toggle('dummy-not-tested', val === 'NOT_TESTED');
+
+      if (val === 'FAIL') {
+        actionSel.disabled = false;
+        actionSel.style.background = '#fff';
+        actionSel.style.borderColor = '#b91c1c';
+      } else {
+        actionSel.value = '';
+        actionSel.disabled = true;
+        actionSel.style.background = '#f1f5f9';
+        actionSel.style.borderColor = '#cbd5e1';
+      }
+      recalcOperatorScore(opIdx);
     }
 
-    const dummyNames = activeDummies.map(d => d.name);
-    const station = document.getElementById('inpStation').value;
-    const cfg = STATION_CONFIG[station];
-    const date = document.getElementById('inpDate').value;
-    const time = document.getElementById('inpTime').value;
-    const round = document.getElementById('inpRound').value;
-    const line = document.getElementById('inpLine').value;
-    const shift = document.getElementById('inpShift').value;
-    const patrol = document.getElementById('inpPatrol').value.trim();
+    function recalcOperatorScore(opIdx) {
+      const card = document.getElementById('opCard_' + opIdx);
+      if (!card) return;
+      const resEls = card.querySelectorAll('.op-dummy-res');
+      if (!resEls.length) return;
+      let sum = 0;
+      let hasFail = false;
+      resEls.forEach(el => {
+        sum += getDummyScore(el.value);
+        if (el.value === 'FAIL') hasFail = true;
+      });
+      const avg = Math.round(sum / resEls.length);
+      const scoreInput = card.querySelector('.op-score');
+      scoreInput.value = avg;
+      card.classList.toggle('dummy-ng', hasFail);
+      if (avg < 80) {
+        scoreInput.style.color = '#b91c1c';
+        scoreInput.style.background = '#fef2f2';
+      } else {
+        scoreInput.style.color = '#1e40af';
+        scoreInput.style.background = '#eff6ff';
+      }
+    }
 
-    const rows = [];
-    let ngCount = 0;
-    cfg.items.forEach(it => {
-      const st = itemStates[it.id] || {};
-      if (st.result) {
-        if (st.result === 'NG') ngCount++;
-        rows.push({
-          date,
-          time,
-          round,
-          line,
-          shift,
-          station,
-          patrol,
-          operator: (st.operator || '').trim(),
-          item: it.name,
-          standard: it.std,
-          result: st.result,
-          actual: (st.actual || '').trim()
+    function updateDummyDailyLock(opIdx, date, line, shift, station) {
+      const card = document.getElementById('opCard_' + opIdx);
+      if (!card) return;
+      const empId = card.querySelector('.op-id').value.trim();
+      const empName = card.querySelector('.op-name').value.trim();
+      const dummySec = card.querySelector('.dummy-section');
+      if (!dummySec) return;
+      const oldBadge = card.querySelector('.dummy-done-badge');
+      if (oldBadge) oldBadge.remove();
+
+      if ((empId || empName) && isDummyDoneToday(date, line, shift, station, empId, empName)) {
+        card.dataset.dummyLocked = '1';
+        dummySec.style.opacity = '0.55';
+        dummySec.querySelectorAll('select, input, button').forEach(el => el.disabled = true);
+        const badge = document.createElement('span');
+        badge.className = 'dummy-done-badge';
+        badge.style.cssText = 'display:inline-block; background:#dcfce7; color:#15803d; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-left:6px;';
+        badge.textContent = '✓ ทำ Dummy วันนี้แล้ว (จำกัดวันละ 1 ครั้ง)';
+        card.querySelector('.op-header').appendChild(badge);
+      } else {
+        card.dataset.dummyLocked = '0';
+        dummySec.style.opacity = '1';
+        dummySec.querySelectorAll('select, input, button').forEach(el => {
+          if (el.classList.contains('op-dummy-action')) {
+            const res = el.closest('.dummy-row').querySelector('.op-dummy-res').value;
+            el.disabled = (res !== 'FAIL');
+          } else {
+            el.disabled = false;
+          }
         });
       }
-    });
-
-    if (rows.length === 0) {
-      setStatus('err', 'กรุณาเลือกผลตรวจ (OK / NG / N/A) อย่างน้อย 1 รายการก่อนส่ง');
-      return;
     }
 
-    const totalIssueCount = Math.max(0, Number(document.getElementById('inpIssueCount').value || ngCount));
-    const problemNotes = document.getElementById('inpProblemNotes').value.trim();
+    function onOperatorSelect(sel, opIdx) {
+      const card = document.getElementById('opCard_' + opIdx);
+      if (!card) return;
+      const line = document.getElementById('inpLine').value;
+      const shift = document.getElementById('inpShift').value;
+      const station = document.getElementById('inpStation').value;
+      const key = `${line}|${shift}`;
+      const list = (STAFF_DEFAULT[key] && STAFF_DEFAULT[key][station]) || [];
+      const idEl = card.querySelector('.op-id');
+      const nameEl = card.querySelector('.op-name');
+      const startEl = card.querySelector('.op-start');
 
-    const payload = {
-      submittedAt: new Date().toISOString(),
-      station,
-      dummyNames,
-      dummyDetails: activeDummies,
-      problemSummary: {
-        ngCount,
-        totalIssueCount,
-        notes: problemNotes
-      },
-      rows
-    };
+      if (sel.value === '' || sel.value === '__CUSTOM__') {
+        idEl.value = '';
+        nameEl.value = '';
+        startEl.value = '';
+        if (sel.value === '__CUSTOM__') idEl.focus();
+      } else {
+        const person = list[Number(sel.value)];
+        if (person) {
+          idEl.value = person.id || '';
+          nameEl.value = person.name || '';
+          startEl.value = person.start || '';
+        }
+      }
+      checkNewMember(startEl);
+      updateDummyDailyLock(opIdx, document.getElementById('inpDate').value, line, shift, station);
+    }
 
-    const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = 'กำลังส่งข้อมูล...';
-    setStatus('info', `กำลังส่ง ${rows.length} รายการไปยังชีต ${cfg.sheetName}...`);
+    function checkNewMember(el) {
+      const startVal = el.value;
+      const statusSpan = el.closest('.operator-card').querySelector('.op-new-status');
+      if (!startVal) { statusSpan.innerHTML = ''; return; }
+      const diffDays = Math.floor((new Date(document.getElementById('inpDate').value || Date.now()) - new Date(startVal)) / (1000*60*60*24));
+      statusSpan.innerHTML = (diffDays <= 21 && diffDays >= 0) ? '<span class="new-badge">New Member (<=21 วัน)</span>' : '';
+    }
 
-    try {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+    function toggleCustom(selId, wrapId) {
+      document.getElementById(wrapId).classList.toggle('hidden', document.getElementById(selId).value !== 'OTHER');
+    }
+
+    function simulateScan() {
+      document.getElementById('inpBarcode').value = 'SN-' + Math.floor(10000000 + Math.random() * 89999999);
+    }
+
+    function saveRecord() {
+      const date = document.getElementById('inpDate').value;
+      const time = document.getElementById('inpTime').value;
+      const round = document.getElementById('inpRound').value;
+      const summaryStatus = document.getElementById('inpSummaryStatus').value;
+      const summaryText = document.getElementById('inpSummary').value.trim();
+      const line = document.getElementById('inpLine').value;
+      const shift = document.getElementById('inpShift').value;
+      const station = document.getElementById('inpStation').value;
+      const docNo = document.getElementById('inpDocNo').value;
+      const cond = document.getElementById('inpCondition').value;
+      const patrol = document.getElementById('inpPatrol').value;
+      const barcode = document.getElementById('inpBarcode').value;
+      const model = document.getElementById('inpModel').value === 'OTHER' ? document.getElementById('inpModelCustom').value : document.getElementById('inpModel').value;
+      const cust = document.getElementById('inpCustomer').value === 'OTHER' ? document.getElementById('inpCustomerCustom').value : document.getElementById('inpCustomer').value;
+      const remark = document.getElementById('inpRemark').value;
+
+      const opCards = document.querySelectorAll('.operator-card');
+      const checkRows = document.querySelectorAll('#checklistContainer .check-item');
+      const items = CHECKLISTS[station] || [];
+      let savedCount = 0;
+
+      // Validate that all FAIL Dummy rows have Retest or Retraining selected
+      for (let oIdx = 0; oIdx < opCards.length; oIdx++) {
+        const card = opCards[oIdx];
+        if (card.dataset.dummyLocked === '1') continue;
+        const id = card.querySelector('.op-id').value.trim();
+        const name = card.querySelector('.op-name').value.trim();
+        if (!id && !name) continue;
+        const dRows = card.querySelectorAll('.dummy-row');
+        for (let dIdx = 0; dIdx < dRows.length; dIdx++) {
+          const dRes = dRows[dIdx].querySelector('.op-dummy-res').value;
+          const dAction = dRows[dIdx].querySelector('.op-dummy-action').value;
+          if (dRes === 'FAIL' && !dAction) {
+            alert(`กรุณาเลือกการดำเนินการ (Retest หรือ Retraining) สำหรับพนักงาน "${name || id}" ในรายการ Dummy ที่ #${dIdx+1}`);
+            dRows[dIdx].querySelector('.op-dummy-action').focus();
+            return;
+          }
+        }
+      }
+
+      opCards.forEach((card, oIdx) => {
+        if (card.dataset.dummyLocked === '1') return;
+        const id = card.querySelector('.op-id').value.trim();
+        const name = card.querySelector('.op-name').value.trim();
+        if (!id && !name) return;
+        const photo = opPhotos[oIdx] || '';
+        const dRows = card.querySelectorAll('.dummy-row');
+
+        dRows.forEach((dRow, dIdx) => {
+          const dVal = dRow.querySelector('.op-dummy-res').value;
+          const dScore = getDummyScore(dVal);
+          const dLabel = getDummyLabel(dVal);
+          const dummyType = dRow.querySelector('.op-dummy-type').value;
+          const dummyId = dRow.querySelector('.op-dummy-id').value.trim();
+          const dummyAction = dRow.querySelector('.op-dummy-action').value;
+          const dummyRemark = dRow.querySelector('.op-dummy-remark').value.trim();
+          const isPending = (dVal === 'FAIL' || dVal === 'NOT_TESTED' || dScore < 80);
+
+          const noteParts = [];
+          if (dummyAction) noteParts.push(`[${dummyAction}]`);
+          if (dummyRemark) noteParts.push(dummyRemark);
+          else if (remark) noteParts.push(remark);
+
+          logs.unshift({
+            id: 'EVA-' + Date.now().toString().slice(-5) + '-' + (oIdx+1) + '.' + (dIdx+1),
+            date, time, round, line, shift, station, docNo, cond, patrol,
+            operator: `${id ? id + ' ' : ''}${name}`,
+            score: dScore,
+            dummyRes: dLabel,
+            dummyType,
+            dummyId,
+            dummyAction: dummyAction || '-',
+            barcode, model, cust,
+            item: `[Dummy #${dIdx+1}] ${dummyType}`,
+            result: (dVal === 'FAIL') ? 'NG' : (dVal === 'NOT_TESTED' ? 'ไม่ทดสอบ' : 'OK'),
+            actual: `Score: ${dScore}${dummyAction ? ' (' + dummyAction + ')' : ''}`,
+            photo,
+            remark: noteParts.join(' '),
+            status: isPending ? 'Pending Review' : 'Approved'
+          });
+          savedCount++;
+        });
       });
 
-      setStatus(
-        'ok',
-        `ส่งข้อมูลเรียบร้อยแล้ว (${rows.length} รายการ • Dummy ${activeDummies.length} ชื่อ • รวมปัญหา ${totalIssueCount} รายการ) กรุณาตรวจสอบที่แท็บชีต ${cfg.sheetName}`
-      );
-    } catch (err) {
-      setStatus('err', 'ส่งข้อมูลไม่สำเร็จ: ' + (err.message || err));
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'บันทึกและส่งข้อมูล';
+      checkRows.forEach((row, idx) => {
+        const res = row.querySelector('.chk-result').value;
+        const val = row.querySelector('.chk-val').value;
+        const photo = chkPhotos[idx] || '';
+        logs.unshift({
+          id: 'CHK-' + Date.now().toString().slice(-5) + '-' + (idx+1),
+          date, time, round, line, shift, station, docNo, cond, patrol,
+          operator: '-', score: '-', dummyRes: '-', dummyType: '-', dummyId: '-',
+          barcode, model, cust,
+          item: items[idx], result: res, actual: val, photo, remark,
+          status: (res === 'NG' || remark) ? 'Pending Review' : 'Approved'
+        });
+        savedCount++;
+      });
+
+      const tags = (document.getElementById('inpSummaryTags')?.value || '').trim();
+      if (summaryText) {
+        logs.unshift({
+          id: 'SUM-' + Date.now().toString().slice(-5),
+          date, time, round, line, shift, station, docNo, cond, patrol,
+          operator: '-', score: '-', dummyRes: '-', dummyType: '-', dummyId: '-', dummyAction: '-',
+          barcode, model, cust,
+          item: '[Summary] Summary Problem',
+          result: summaryStatus,
+          actual: round,
+          photo: '',
+          tags,
+          remark: summaryText,
+          status: summaryStatus.startsWith('Normal') ? 'Approved' : 'Pending Review'
+        });
+        savedCount++;
+      }
+
+      if (!safeSaveLogs(logs)) {
+        alert('ไม่สามารถบันทึกถาวรได้ (อาจเกิดจากหน่วยความจำเต็ม หรือเปิดในโหมดไม่ระบุตัวตนบน iOS) แนะนำให้ Export CSV เก็บไว้ครับ');
+      }
+      const latestBatch = logs.slice(0, savedCount);
+      enqueueAndTrySync(latestBatch);
+      alert('บันทึกข้อมูลเรียบร้อยแล้ว! (' + savedCount + ' แถว — บันทึกในเครื่องและซิงก์ Online ถ้าตั้งค่า URL ไว้)');
+      document.getElementById('inpSummary').value = '';
+      if (isWeChat()) {
+        const wb = document.getElementById('wechatBanner');
+        if (wb) wb.classList.remove('hidden');
+      }
+      hydrateOnlineConfigUI();
+      onContextChange();
+      renderLogs();
     }
-  });
 
-  document.getElementById('inpShift').addEventListener('change', () => renderSummarySlots(false));
-  document.getElementById('inpLine').addEventListener('change', updateSummaryPreview);
-  document.getElementById('inpDate').addEventListener('change', updateSummaryPreview);
-  document.getElementById('inpProblemNotes').addEventListener('input', () => {
-    manualIssueOverride = false;
-    updateSummaryPreview();
-  });
-  document.getElementById('insertTemplateBtn').addEventListener('click', () => {
-    renderSummarySlots(true);
-    setStatus('info', 'วางโครงสร้างเทมเพลต Summary Problem ตามจุดตรวจ/กะ/วันที่ปัจจุบันแล้ว');
-  });
-  document.getElementById('copySummaryBtn').addEventListener('click', () => {
-    const ta = document.getElementById('inpProblemNotes');
-    const txt = ta.value;
-    navigator.clipboard.writeText(txt).then(() => {
-      setStatus('ok', 'คัดลอกข้อความ Summary Problem เรียบร้อยแล้ว');
-    }).catch(() => {
-      ta.select();
-      document.execCommand('copy');
-      setStatus('ok', 'คัดลอกข้อความ Summary Problem เรียบร้อยแล้ว');
-    });
-  });
+    function getFilteredLogs() {
+      const fl = document.getElementById('fltLine').value;
+      const fs = document.getElementById('fltShift').value;
+      const fst = document.getElementById('fltStation').value;
+      const fstatus = document.getElementById('fltStatus').value;
+      return logs.filter(l =>
+        (!fl || l.line === fl) &&
+        (!fs || l.shift === fs) &&
+        (!fst || l.station === fst) &&
+        (!fstatus || l.status === fstatus)
+      );
+    }
 
-  initDateTime();
-  renderDummyList();
-  renderSummarySlots();
-  renderChecklist();
-</script>
+    function renderLogs() {
+      const filtered = getFilteredLogs();
+      const tbody = document.getElementById('logsTableBody');
+      tbody.innerHTML = filtered.map(l => `
+        <tr class="${l.result === 'NG' || l.dummyRes === 'NG' || l.status === 'Pending Review' ? 'ng-row' : ''}">
+          <td>${l.id}</td><td>${l.date} ${l.time}${l.round ? '<br><small>รอบ ' + l.round + '</small>' : ''}</td><td>${l.line} / ${l.shift}</td>
+          <td>${l.station}</td><td>${l.patrol}</td><td>${l.operator}</td>
+          <td>${l.score}</td><td>${l.dummyRes}</td><td>${l.item}</td><td><strong>${l.result}</strong></td>
+          <td>${l.photo ? `<img class="thumb" src="${l.photo}" onclick="openModal('${l.photo}')" title="คลิกดูรูปใหญ่" />` : '-'}</td>
+          <td>${l.remark || ''}</td><td><strong>${l.status}</strong></td>
+        </tr>`).join('');
+
+      document.getElementById('kpiTotal').textContent = filtered.length;
+      document.getElementById('kpiOK').textContent = filtered.filter(l => l.id.startsWith('CHK-') && l.result === 'OK').length;
+      document.getElementById('kpiNG').textContent = filtered.filter(l => l.id.startsWith('CHK-') && l.result === 'NG').length;
+      document.getElementById('kpiDummyNG').textContent = filtered.filter(l => l.id.startsWith('EVA-') && (l.result === 'NG' || l.result === 'ไม่ทดสอบ')).length;
+      document.getElementById('kpiPending').textContent = filtered.filter(l => l.status === 'Pending Review').length;
+
+      const sumBody = document.getElementById('summaryTableBody');
+      if (sumBody) {
+        const sumRows = filtered.filter(l => l.id.startsWith('SUM-'));
+        sumBody.innerHTML = sumRows.length ? sumRows.map(l => `
+          <tr class="${l.status === 'Pending Review' ? 'ng-row' : ''}">
+            <td>${l.date} ${l.round ? '(รอบ ' + l.round + ')' : l.time}</td>
+            <td>${l.line} / ${l.shift}</td>
+            <td>${l.station}</td>
+            <td>${l.patrol}</td>
+            <td><strong>${l.result}</strong></td>
+            <td style="white-space:pre-line;">${l.remark || '-'}</td>
+          </tr>`).join('') : '<tr><td colspan="6" style="text-align:center; color:#64748b;">ยังไม่มีข้อมูล Summary</td></tr>';
+      }
+
+      updateSummaryCopyBox(filtered);
+
+      // Station Summary Table
+      const stBody = document.getElementById('stationSummaryBody');
+      const stations = ['Door line','Pre cabinet (U-point)','Final (A-point)','Test room','Long term','Packing (C-point)'];
+      stBody.innerHTML = stations.map(st => {
+        const sub = filtered.filter(l => l.station === st);
+        return `<tr>
+          <td><strong>${st}</strong></td>
+          <td>${sub.length}</td>
+          <td>${sub.filter(l => l.result === 'OK').length}</td>
+          <td>${sub.filter(l => l.result === 'NG').length}</td>
+          <td>${sub.filter(l => l.status === 'Pending Review').length}</td>
+          <td>${sub.filter(l => Boolean(l.photo)).length}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function isWeChat() {
+      return /MicroMessenger/i.test(navigator.userAgent || '');
+    }
+
+    function buildCSVString() {
+      const filtered = getFilteredLogs();
+      const headers = ['Log_ID','วันที่','เวลา','รอบตรวจ (ทุก 2 ชม.)','Line','Shift','Station','รหัสเอกสาร','เงื่อนไข','ผู้ตรวจ (Patrol)','พนักงานประจำจุด','คะแนนประเมิน','Dummy Result','Dummy Type','Dummy ID','Action (Retest/Retraining)','Barcode/Serial','Model','Customer','หัวข้อตรวจ','ผลตรวจ','ค่าที่วัดได้จริง','มีรูปภาพ','หมายเหตุ','สถานะ Review'];
+      const rows = filtered.map(l => [l.id,l.date,l.time,l.round || '-',l.line,l.shift,l.station,l.docNo,l.cond,l.patrol,l.operator,l.score,l.dummyRes,l.dummyType,l.dummyId,l.dummyAction || '-',l.barcode,l.model,l.cust,l.item,l.result,l.actual,l.photo ? 'มีรูปภาพ' : 'ไม่มี',l.remark,l.status]);
+      return '\ufeff' + [headers, ...rows].map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    }
+
+    function copyCSVForWeChat() {
+      const csv = buildCSVString();
+      const temp = document.createElement('textarea');
+      temp.value = csv;
+      temp.style.position = 'fixed';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      temp.setSelectionRange(0, 999999);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(temp);
+      if (ok) {
+        alert('คัดลอกข้อมูล CSV เรียบร้อยแล้ว! สามารถนำไปวาง (Paste) ในแชต WeChat หรือ Excel ได้ทันที');
+      } else if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(csv).then(() => {
+          alert('คัดลอกข้อมูล CSV เรียบร้อยแล้ว! สามารถนำไปวาง (Paste) ในแชต WeChat ได้ทันที');
+        }).catch(() => {
+          alert('กรุณาเปิดไฟล์ใน Safari/Chrome เพื่อดาวน์โหลดไฟล์ CSV ครับ');
+        });
+      } else {
+        alert('กรุณาเปิดไฟล์ใน Safari/Chrome เพื่อดาวน์โหลดไฟล์ CSV ครับ');
+      }
+    }
+
+    function exportCSV() {
+      if (isWeChat()) {
+        copyCSVForWeChat();
+        return;
+      }
+      const csv = buildCSVString();
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      if (navigator.share && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        const file = new File([blob], 'Patrol_Inspection_Report.csv', { type: 'text/csv' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'Patrol Inspection Report' }).catch(() => {});
+          return;
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Patrol_Inspection_Report.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function updateSummaryCopyBox(filtered) {
+      const box = document.getElementById('summaryCopyBox');
+      if (!box) return;
+      const sumRows = filtered.filter(l => l.id.startsWith('SUM-'));
+      if (!sumRows.length) {
+        box.value = 'ยังไม่มีข้อมูล Summary สำหรับสร้างรายงาน';
+        return;
+      }
+      const latest = sumRows[0];
+      let out = latest.remark || '';
+      if (latest.tags && !out.includes(latest.tags.split(' ')[0])) {
+        out += `\n\n${latest.tags}`;
+      }
+      box.value = out;
+    }
+
+    function copyFormattedSummary() {
+      const box = document.getElementById('summaryCopyBox');
+      if (!box) return;
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, 99999);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(box.value).then(() => {
+          alert('คัดลอกข้อความรายงาน Summary เรียบร้อยแล้ว!');
+        }).catch(() => {
+          document.execCommand('copy');
+          alert('คัดลอกข้อความรายงาน Summary เรียบร้อยแล้ว!');
+        });
+      } else {
+        document.execCommand('copy');
+        alert('คัดลอกข้อความรายงาน Summary เรียบร้อยแล้ว!');
+      }
+    }
+
+    function clearLogs() {
+      if (confirm('ต้องการล้างประวัติทั้งหมดใช่หรือไม่?')) {
+        logs = [];
+        localStorage.removeItem('pqc_patrol_logs_standalone');
+        renderLogs();
+      }
+    }
+
+    function resetForm() {
+      document.getElementById('inpBarcode').value = '';
+      document.getElementById('inpRemark').value = '';
+      onContextChange();
+    }
+
+    window.addEventListener('online', checkOnlineStatus);
+    window.addEventListener('offline', () => setConnectionUI(false));
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
 </body>
 </html>
